@@ -1,0 +1,688 @@
+ {% comment %} <!-- MAIN CONTENT -->
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+
+<div class="mx-auto px-4 sm:px-6 lg:px-8">
+<div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+<!-- Page Heading -->
+<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+
+<div>
+<p class="text-xs tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+Overview
+</p>
+
+<h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+Slip List
+</h1>
+</div>
+
+</div>
+
+
+<section class="mt-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-gray-800 shadow-sm">
+
+<!-- Card header -->
+<div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+<h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+Slip List
+</h2>
+</div>
+
+
+<!-- CITY SELECT -->
+<div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+
+<label class="block text-sm font-medium mb-2">
+Select City
+</label>
+
+<select id="citySelect"
+class="w-full rounded-md border px-3 py-2.5 text-sm">
+
+<option value="">Select City</option>
+
+{% for city in cities %}
+<option value="{{ city.id }}">
+{{ city.name }}
+</option>
+{% endfor %}
+
+</select>
+
+</div>
+
+
+
+<!-- CENTER TABS -->
+<div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+
+<div id="centerTabs" class="flex flex-wrap gap-2">
+
+{% for center in centers %}
+
+<button
+data-city="{{ center.city.id }}"
+data-center="{{ center.id }}"
+class="center-tab hidden px-4 py-2 text-sm rounded-md bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition">
+
+{{ center.name }}
+
+</button>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+
+<!-- DATA TABLE -->
+<div class="px-5 py-4 overflow-x-auto">
+
+<table class="min-w-[1200px] w-full text-sm">
+
+<thead class="border-b">
+
+<tr class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+
+<th class="py-3 pr-4">S/N</th>
+<th class="py-3 pr-4">Applicant</th>
+<th class="py-3 pr-4">City</th>
+<th class="py-3 pr-4">Center</th>
+<th class="py-3 pr-4">Passport</th>
+<th class="py-3 pr-4">Visa</th>
+<th class="py-3 pr-4">Status</th>
+<th class="py-3 pr-4">Created</th>
+<th class="py-3 pr-4">Actions</th>
+
+</tr>
+
+</thead>
+
+
+<tbody class="divide-y">
+
+{% if slips %}
+
+{% for slip in slips %}
+
+<tr>
+
+<td class="py-3 pr-4 text-center">
+{{ forloop.counter }}
+</td>
+
+<td class="py-3 pr-4 text-center font-medium">
+{{ slip.first_name }} {{ slip.last_name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.city.name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.center.name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.passport_no }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.visa_type }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+
+{% if slip.status == "DONE" %}
+
+<span class="px-2 py-1 text-xs rounded bg-emerald-100 text-emerald-700">
+Done
+</span>
+
+{% elif slip.status == "ERROR" %}
+
+<span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">
+Error
+</span>
+
+{% else %}
+
+<span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">
+Pending
+</span>
+
+{% endif %}
+
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.created_at|date:"d M Y" }}
+</td>
+
+<td class="py-3 pr-4 flex gap-2 justify-center">
+
+<a href="#" class="text-blue-600 hover:underline text-sm">
+View
+</a>
+
+<a href="{% url 'pay_now' slip.id %}"
+class="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+
+Pay & Process
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+<td colspan="9" class="py-10 text-center text-slate-500">
+No slips found
+</td>
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+</div>
+
+</main>
+
+
+<script>
+
+const citySelect = document.getElementById("citySelect")
+const centerTabs = document.querySelectorAll(".center-tab")
+
+let selectedCity = ""
+let selectedCenter = ""
+
+// Page load এ URL থেকে parameters পড়ুন
+function getUrlParams() {
+  const params = new URLSearchParams(window.location.search)
+  return {
+    city: params.get('city'),
+    center: params.get('center')
+  }
+}
+
+// Page load এর সময় selected state restore করুন
+function restoreSelectedState() {
+  const params = getUrlParams()
+  
+  if(params.city) {
+    selectedCity = params.city
+    citySelect.value = params.city
+    
+    // Center tabs show করুন
+    centerTabs.forEach(tab => {
+      let tabCity = tab.getAttribute("data-city")
+      if(tabCity === selectedCity) {
+        tab.classList.remove("hidden")
+      } else {
+        tab.classList.add("hidden")
+      }
+    })
+  }
+  
+  if(params.center) {
+    selectedCenter = params.center
+    
+    // Selected center কে highlight করুন
+    centerTabs.forEach(tab => {
+      if(tab.getAttribute("data-center") === selectedCenter) {
+        tab.classList.remove("bg-gray-200", "text-gray-700")
+        tab.classList.add("bg-blue-600", "text-white")
+      } else {
+        tab.classList.remove("bg-blue-600", "text-white")
+        tab.classList.add("bg-gray-200", "text-gray-700")
+      }
+    })
+  }
+}
+
+// City select change
+citySelect.addEventListener("change", function(){
+  selectedCity = this.value
+  
+  centerTabs.forEach(tab => {
+    let tabCity = tab.getAttribute("data-city")
+    
+    if(tabCity === selectedCity) {
+      tab.classList.remove("hidden")
+    } else {
+      tab.classList.add("hidden")
+    }
+  })
+})
+
+// Center tab click
+centerTabs.forEach(tab => {
+  tab.addEventListener("click", function(){
+    centerTabs.forEach(t => {
+      t.classList.remove("bg-blue-600", "text-white")
+      t.classList.add("bg-gray-200", "text-gray-700")
+    })
+    
+    this.classList.remove("bg-gray-200", "text-gray-700")
+    this.classList.add("bg-blue-600", "text-white")
+    
+    let centerId = this.getAttribute("data-center")
+    window.location.href = `?city=${selectedCity}&center=${centerId}`
+  })
+})
+
+// Page load হলে state restore করুন
+document.addEventListener("DOMContentLoaded", restoreSelectedState)
+
+</script>  {% endcomment %}
+
+
+
+
+<!-- MAIN CONTENT -->
+{% comment %} <main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Page wrapper -->
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Top heading row -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-xs tracking-wide text-slate-500 dark:text-slate-400 uppercase">Overview</p>
+          <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+            Slip List
+            <span class="text-slate-700 dark:text-slate-300">[{{ status_label }}]</span>
+          </h1>
+        </div>
+
+        <a href="{% url 'create' %}"
+           class="inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:bg-blue-800 w-full sm:w-auto">
+          <span class="text-lg leading-none">＋</span>
+          Create Slip
+        </a>
+      </div>
+
+      <!-- Main card -->
+      <section class="mt-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-gray-800 shadow-sm">
+        <!-- Card header -->
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Slip List</h2>
+        </div>
+
+        <!-- Slip Search (UI only for now) -->
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <h3 class="text-sm font-medium text-slate-700 dark:text-slate-300">Slip Search</h3>
+
+          <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">City Id</label>
+              <select class="w-full rounded-md border px-3 py-2.5 text-sm">
+                <option>Select City</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">Medical Center</label>
+              <select class="w-full rounded-md border px-3 py-2.5 text-sm">
+                <option></option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">Start Date</label>
+              <input type="date" class="w-full rounded-md border px-3 py-2.5 text-sm">
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">End Date</label>
+              <input type="date" class="w-full rounded-md border px-3 py-2.5 text-sm">
+            </div>
+
+            
+
+            <div class="lg:col-span-3">
+              <button class="w-full rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white">
+                Search
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data table -->
+        <div class="px-5 py-4 overflow-x-auto">
+          <table class="min-w-[1200px] w-full text-sm">
+            <thead class="border-b">
+              <tr class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <th class="py-3 pr-4">S/N</th>
+                <th class="py-3 pr-4">Applicant</th>
+                <th class="py-3 pr-4">City</th>
+                <th class="py-3 pr-4">Center</th>
+                <th class="py-3 pr-4">Passport</th>
+                <th class="py-3 pr-4">Visa</th>
+                <th class="py-3 pr-4">Status</th>
+                <th class="py-3 pr-4">Created</th>
+                <th class="py-3 pr-4">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y">
+
+{% if slips %}
+
+{% for slip in slips %}
+
+<tr>
+
+<td class="py-3 pr-4 text-center">
+{{ forloop.counter }}
+</td>
+
+<td class="py-3 pr-4 text-center font-medium">
+{{ slip.first_name }} {{ slip.last_name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.city.name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.center.name }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.passport_no }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.visa_type }}
+</td>
+
+<td class="py-3 pr-4 text-center">
+
+{% if slip.status == "DONE" %}
+
+<span class="px-2 py-1 text-xs rounded bg-emerald-100 text-emerald-700">
+Done
+</span>
+
+{% elif slip.status == "ERROR" %}
+
+<span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">
+Error
+</span>
+
+{% else %}
+
+<span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">
+Pending
+</span>
+
+{% endif %}
+
+</td>
+
+<td class="py-3 pr-4 text-center">
+{{ slip.created_at|date:"d M Y" }}
+</td>
+
+<td class="py-3 pr-4 flex gap-2 justify-center">
+
+<a href="#"
+class="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+
+view
+
+</a>
+
+{% comment %} <a href="{% url 'pay_now' slip.id %}"
+class="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+
+Pay & Process
+
+</a> {% endcomment %}
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Page wrapper -->
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Top heading row -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-xs tracking-wide text-slate-500 dark:text-slate-400 uppercase">Overview</p>
+          <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+            Slip List
+            <span class="text-slate-700 dark:text-slate-300">[{{ status_label }}]</span>
+          </h1>
+        </div>
+
+        <a href="{% url 'create' %}"
+           class="inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 active:bg-blue-800 w-full sm:w-auto">
+          <span class="text-lg leading-none">＋</span>
+          Create Slip
+        </a>
+      </div>
+
+      <!-- Main card -->
+      <section class="mt-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-gray-800 shadow-sm">
+        <!-- Card header -->
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Slip List</h2>
+        </div>
+
+        <!-- Slip Search -->
+        <form method="GET" class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <h3 class="text-sm font-medium text-slate-700 dark:text-slate-300">Slip Search</h3>
+
+          <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">City Id</label>
+              <select name="city" id="id_city" class="w-full rounded-md border px-3 py-2.5 text-sm">
+                <option value="">Select City</option>
+                {% for city in cities %}
+                  <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>
+                    {{ city.name }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">Medical Center</label>
+              <select name="center" id="id_center" class="w-full rounded-md border px-3 py-2.5 text-sm">
+                <option value="">Select Center</option>
+                {% for center in centers %}
+                  <option value="{{ center.id }}" {% if selected_center == center.id|stringformat:"s" %}selected{% endif %}>
+                    {{ center.name }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">Start Date</label>
+              <input type="date" name="start_date" value="{{ selected_start_date }}" class="w-full rounded-md border px-3 py-2.5 text-sm">
+            </div>
+
+            <div class="lg:col-span-3">
+              <label class="block text-sm font-medium mb-2">End Date</label>
+              <input type="date" name="end_date" value="{{ selected_end_date }}" class="w-full rounded-md border px-3 py-2.5 text-sm">
+            </div>
+
+            <div class="lg:col-span-3">
+              <button type="submit" class="w-full rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white">
+                Search
+              </button>
+            </div>
+
+            <div class="lg:col-span-3">
+              {% if status_label == "DONE" %}
+                <a href="{% url 'done' %}" class="w-full inline-flex items-center justify-center rounded-md bg-slate-500 px-6 py-2.5 text-sm font-semibold text-white">
+                  Reset
+                </a>
+              {% else %}
+                <a href="{% url 'error' %}" class="w-full inline-flex items-center justify-center rounded-md bg-slate-500 px-6 py-2.5 text-sm font-semibold text-white">
+                  Reset
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+
+        <!-- Data table -->
+        <div class="px-5 py-4 overflow-x-auto">
+          <table class="min-w-[1200px] w-full text-sm">
+            <thead class="border-b">
+              <tr class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <th class="py-3 pr-4">S/N</th>
+                <th class="py-3 pr-4">Applicant</th>
+                <th class="py-3 pr-4">City</th>
+                <th class="py-3 pr-4">Center</th>
+                <th class="py-3 pr-4">Passport</th>
+                <th class="py-3 pr-4">Visa</th>
+                <th class="py-3 pr-4">Status</th>
+                <th class="py-3 pr-4">Created</th>
+                <th class="py-3 pr-4">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y">
+              {% if slips %}
+                {% for slip in slips %}
+                  <tr>
+                    <td class="py-3 pr-4 text-center">
+                      {{ forloop.counter }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center font-medium">
+                      {{ slip.first_name }} {{ slip.last_name }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {{ slip.city.name }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {{ slip.center.name }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {{ slip.passport_no }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {{ slip.visa_type }}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {% if slip.status == "DONE" %}
+                        <span class="px-2 py-1 text-xs rounded bg-emerald-100 text-emerald-700">
+                          Done
+                        </span>
+                      {% elif slip.status == "ERROR" %}
+                        <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">
+                          Error
+                        </span>
+                      {% else %}
+                        <span class="px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-700">
+                          Pending
+                        </span>
+                      {% endif %}
+                    </td>
+
+                    <td class="py-3 pr-4 text-center">
+                      {{ slip.created_at|date:"d M Y, h:i A" }}
+                    </td>
+
+                    <td class="py-3 pr-4 flex gap-2 justify-center">
+                      <a href="#"
+                         class="inline-flex items-center gap-1 rounded bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                         onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+                        view
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="9" class="py-10 text-center text-slate-500">
+                    No slips found
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const citySelect = document.getElementById("id_city");
+    const centerSelect = document.getElementById("id_center");
+
+    if (!citySelect || !centerSelect) return;
+
+    function loadCenters(cityId, selectedCenterId = "") {
+        centerSelect.innerHTML = '<option value="">Select Center</option>';
+
+        if (!cityId) {
+            return;
+        }
+
+        fetch("{% url 'ajax_load_centers' %}?city=" + cityId)
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                data.forEach(function(center) {
+                    const option = document.createElement("option");
+                    option.value = center.id;
+                    option.textContent = center.name;
+
+                    if (String(selectedCenterId) === String(center.id)) {
+                        option.selected = true;
+                    }
+
+                    centerSelect.appendChild(option);
+                });
+            })
+            .catch(function(error) {
+                console.error("Center load error:", error);
+            });
+    }
+
+    citySelect.addEventListener("change", function () {
+        loadCenters(this.value);
+    });
+
+    if (citySelect.value) {
+        loadCenters(citySelect.value, centerSelect.value);
+    }
+});
+</script>

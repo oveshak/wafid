@@ -1,0 +1,786 @@
+{% comment %} {% load static %}
+<style>
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="light"] { color-scheme: light; }
+
+  .form-input, .form-select { transition: all 0.3s ease; border: 1.5px solid #e5e7eb; }
+  .dark .form-input, .dark .form-select { border-color: #4b5563; }
+  .form-input:focus, .form-select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.1); outline: none; }
+  .dark .form-input:focus, .dark .form-select:focus { box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+  .form-input::placeholder { color: #9ca3af; }
+  .dark .form-input::placeholder { color: #6b7280; }
+
+  .section-header { position: relative; padding: 12px 0; margin: 24px 0 16px 0; border-bottom: 2px solid #e5e7eb; }
+  .dark .section-header { border-bottom-color: #374151; }
+  .section-header h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; }
+  .dark .section-header h3 { color: #9ca3af; }
+
+  .btn-primary { padding: 12px 28px; background: linear-gradient(135deg,#3b82f6 0%,#2563eb 100%); color:#fff; font-weight:600; border-radius:8px; border:none; cursor:pointer; transition:.3s; box-shadow:0 4px 15px rgba(59,130,246,.3); display:flex; align-items:center; gap:8px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow:0 6px 20px rgba(59,130,246,.4); background: linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%); }
+
+  .btn-secondary { padding: 12px 28px; background:#f3f4f6; color:#374151; font-weight:600; border-radius:8px; border:1.5px solid #e5e7eb; cursor:pointer; transition:.3s; display:inline-flex; align-items:center; gap:8px; }
+  .dark .btn-secondary { background:#374151; color:#f3f4f6; border-color:#4b5563; }
+  .btn-secondary:hover { background:#e5e7eb; transform:translateY(-2px); }
+  .dark .btn-secondary:hover { background:#4b5563; }
+
+  .overview-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:16px; border-bottom:2px solid #f0f0f0; }
+  .dark .overview-header { border-bottom-color:#374151; }
+  .overview-header h1 { font-size:28px; font-weight:700; color:#111827; }
+  .dark .overview-header h1 { color:#f3f4f6; }
+  .overview-label { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#9ca3af; margin-bottom:8px; font-weight:600; }
+
+  .btn-back { padding:10px 20px; background: linear-gradient(135deg,#3b82f6 0%,#2563eb 100%); color:#fff; border-radius:6px; border:none; cursor:pointer; font-weight:600; transition:.3s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-back:hover { transform: translateY(-2px); }
+
+  .form-container { background:#fff; border-radius:12px; padding:32px; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .dark .form-container { background:#1f2937; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+
+  .lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow:0 20px 40px rgba(2,6,23,.1); }
+  .dark .lift:hover { box-shadow:0 20px 40px rgba(0,0,0,.35); }
+
+  .err { margin-top:6px; font-size:12px; color:#ef4444; }
+</style>
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <div class="overview-header">
+        <div>
+          <p class="overview-label"><i class="fas fa-chart-line mr-2"></i>Wafid Automation</p>
+          <h1>Create Appointment</h1>
+        </div>
+        <a href="{% url 'home' %}" class="btn-back"><i class="fas fa-arrow-left"></i>Backs</a>
+      </div>
+
+      {% if messages %}
+        <div class="mb-4 space-y-2">
+          {% for message in messages %}
+            <div class="p-3 rounded bg-blue-50 border border-blue-200 dark:bg-gray-800 dark:border-gray-700 shadow text-sm text-blue-700 dark:text-blue-400">
+                {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="form-container lift">
+        <form id="appointmentForm" method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="section-header"><h3>Location & Travel</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Country <span class="text-red-500">*</span></label>
+              {{ form.country }}
+              {% if form.country.errors %}<div class="err">{{ form.country.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City <span class="text-red-500">*</span></label>
+  {{ form.city }}
+  {% if form.city.errors %}<div class="err">{{ form.city.errors|striptags }}</div>{% endif %}
+</div>
+
+<div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Center <span class="text-red-500">*</span></label>
+  {{ form.center }}
+  {% if form.center.errors %}<div class="err">{{ form.center.errors|striptags }}</div>{% endif %}
+</div>
+
+            <div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Referance By <span class="text-red-500">*</span>
+  </label>
+
+  <input
+    type="text"
+    value="{{ request.user.username }}"
+    readonly
+    class="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200"
+  >
+
+  <input type="hidden" name="referance_by" value="{{ request.user.id }}">
+
+  {% if form.referance_by.errors %}
+    <div class="err">{{ form.referance_by.errors|striptags }}</div>
+  {% endif %}
+</div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Traveling To <span class="text-red-500">*</span></label>
+                {{ form.traveled_country }}
+                {% if form.traveled_country.errors %}<div class="err">{{ form.traveled_country.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Personal Information</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name <span class="text-red-500">*</span></label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}<div class="err">{{ form.first_name.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name <span class="text-red-500">*</span></label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}<div class="err">{{ form.last_name.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date Of Birth <span class="text-red-500">*</span></label>
+              {{ form.dob }}
+              {% if form.dob.errors %}<div class="err">{{ form.dob.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nationality <span class="text-red-500">*</span></label>
+              {{ form.nationality }}
+              {% if form.nationality.errors %}<div class="err">{{ form.nationality.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gender <span class="text-red-500">*</span></label>
+              {{ form.gender }}
+              {% if form.gender.errors %}<div class="err">{{ form.gender.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Marital Status <span class="text-red-500">*</span></label>
+              {{ form.marital_status }}
+              {% if form.marital_status.errors %}<div class="err">{{ form.marital_status.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Passport Information</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Passport No <span class="text-red-500">*</span></label>
+              {{ form.passport_no }}
+              {% if form.passport_no.errors %}<div class="err">{{ form.passport_no.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm Passport No <span class="text-red-500">*</span></label>
+              {{ form.confirm_passport_no }}
+              {% if form.confirm_passport_no.errors %}<div class="err">{{ form.confirm_passport_no.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Issue Place <span class="text-red-500">*</span></label>
+                {{ form.passport_issue_place }}
+                {% if form.passport_issue_place.errors %}<div class="err">{{ form.passport_issue_place.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Passport Issue Date <span class="text-red-500">*</span></label>
+              {{ form.passport_issue_date }}
+              {% if form.passport_issue_date.errors %}<div class="err">{{ form.passport_issue_date.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Passport Expiry Date <span class="text-red-500">*</span></label>
+              {{ form.passport_expiry_date }}
+              {% if form.passport_expiry_date.errors %}<div class="err">{{ form.passport_expiry_date.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Visa & Job Details</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Visa Type <span class="text-red-500">*</span></label>
+              {{ form.visa_type }}
+              {% if form.visa_type.errors %}<div class="err">{{ form.visa_type.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Applied Position <span class="text-red-500">*</span></label>
+              {{ form.applied_position }}
+              {% if form.applied_position.errors %}<div class="err">{{ form.applied_position.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Contact Details</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">National ID <span class="text-red-500">*</span></label>
+              {{ form.national_id }}
+              {% if form.national_id.errors %}<div class="err">{{ form.national_id.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email <span class="text-red-500">*</span></label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="err">{{ form.email.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone <span class="text-red-500">*</span></label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<div class="err">{{ form.phone.errors|striptags }}</div>{% endif %}
+              </div>
+          </div>
+
+          <div class="flex items-center gap-3 my-8 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+            {{ form.confirm_terms }}
+            <label for="id_confirm_terms" class="text-sm text-gray-700 dark:text-gray-300">
+              I confirm that the information provided is accurate and matches the passport. <span class="text-red-500">*</span>
+            </label>
+            {% if form.confirm_terms.errors %}<div class="err">{{ form.confirm_terms.errors|striptags }}</div>{% endif %}
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <a href="{% url 'home' %}" class="btn-secondary"><i class="fas fa-times"></i>Cancel</a>
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i>Submit Appointment</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ <script>
+    $(document).ready(function() {
+        // Triggered when Country dropdown changes
+        $("#id_country").change(function () {
+            const url = "{% url 'ajax_load_cities' %}";  // The URL name for the load_cities view
+            const countryId = $(this).val();
+
+            if (countryId) {
+                $.ajax({
+                    url: url,
+                    data: { 'country': countryId },
+                    success: function (data) {
+                        let html_data = '<option value="">Select City</option>';
+                        data.forEach(function (city) {
+                            html_data += `<option value="${city.id}">${city.name}</option>`
+                        });
+                        $("#id_city").html(html_data);
+                    },
+                    error: function() {
+                        alert("Error loading cities. Please try again.");
+                    }
+                });
+            } else {
+                $("#id_city").html('<option value="">Select City</option>');
+            }
+        });
+    });
+</script> 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const countrySelect = document.getElementById("id_country");
+    const citySelect = document.getElementById("id_city");
+    const centerSelect = document.getElementById("id_center");
+
+    function resetSelect(selectElement, placeholder) {
+        selectElement.innerHTML = `<option value="">${placeholder}</option>`;
+    }
+
+    function loadCities(countryId, selectedCityId = "") {
+        resetSelect(citySelect, "Select City");
+        resetSelect(centerSelect, "Select Center");
+
+        if (!countryId) return;
+
+        fetch(`/accounts/ajax/load-cities/?country=${countryId}`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(city => {
+                    const option = document.createElement("option");
+                    option.value = city.id;
+                    option.textContent = city.name;
+
+                    if (String(selectedCityId) === String(city.id)) {
+                        option.selected = true;
+                    }
+
+                    citySelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error("City load error:", error));
+    }
+
+    function loadCenters(cityId, selectedCenterId = "") {
+        resetSelect(centerSelect, "Select Center");
+
+        if (!cityId) return;
+
+        fetch(`/accounts/ajax/load-centers/?city=${cityId}`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(center => {
+                    const option = document.createElement("option");
+                    option.value = center.id;
+                    option.textContent = center.name;
+
+                    if (String(selectedCenterId) === String(center.id)) {
+                        option.selected = true;
+                    }
+
+                    centerSelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error("Center load error:", error));
+    }
+
+    if (countrySelect) {
+        countrySelect.addEventListener("change", function () {
+            loadCities(this.value);
+        });
+    }
+
+    if (citySelect) {
+        citySelect.addEventListener("change", function () {
+            loadCenters(this.value);
+        });
+    }
+
+    if (countrySelect && countrySelect.value) {
+        const currentCity = citySelect ? citySelect.value : "";
+        loadCities(countrySelect.value, currentCity);
+
+        if (currentCity) {
+            const currentCenter = centerSelect ? centerSelect.value : "";
+            setTimeout(function () {
+                loadCenters(currentCity, currentCenter);
+            }, 300);
+        }
+    }
+});
+</script> {% endcomment %}
+
+
+{% load static %}
+<style>
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="light"] { color-scheme: light; }
+
+  .form-input, .form-select { transition: all 0.3s ease; border: 1.5px solid #e5e7eb; }
+  .dark .form-input, .dark .form-select { border-color: #4b5563; }
+  .form-input:focus, .form-select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.1); outline: none; }
+  .dark .form-input:focus, .dark .form-select:focus { box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+  .form-input::placeholder { color: #9ca3af; }
+  .dark .form-input::placeholder { color: #6b7280; }
+
+  .section-header { position: relative; padding: 12px 0; margin: 24px 0 16px 0; border-bottom: 2px solid #e5e7eb; }
+  .dark .section-header { border-bottom-color: #374151; }
+  .section-header h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; }
+  .dark .section-header h3 { color: #9ca3af; }
+
+  .btn-primary { padding: 12px 28px; background: linear-gradient(135deg,#3b82f6 0%,#2563eb 100%); color:#fff; font-weight:600; border-radius:8px; border:none; cursor:pointer; transition:.3s; box-shadow:0 4px 15px rgba(59,130,246,.3); display:flex; align-items:center; gap:8px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow:0 6px 20px rgba(59,130,246,.4); background: linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%); }
+
+  .btn-secondary { padding: 12px 28px; background:#f3f4f6; color:#374151; font-weight:600; border-radius:8px; border:1.5px solid #e5e7eb; cursor:pointer; transition:.3s; display:inline-flex; align-items:center; gap:8px; }
+  .dark .btn-secondary { background:#374151; color:#f3f4f6; border-color:#4b5563; }
+  .btn-secondary:hover { background:#e5e7eb; transform:translateY(-2px); }
+  .dark .btn-secondary:hover { background:#4b5563; }
+
+  .overview-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding-bottom:16px; border-bottom:2px solid #f0f0f0; }
+  .dark .overview-header { border-bottom-color:#374151; }
+  .overview-header h1 { font-size:28px; font-weight:700; color:#111827; }
+  .dark .overview-header h1 { color:#f3f4f6; }
+  .overview-label { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#9ca3af; margin-bottom:8px; font-weight:600; }
+
+  .btn-back { padding:10px 20px; background: linear-gradient(135deg,#3b82f6 0%,#2563eb 100%); color:#fff; border-radius:6px; border:none; cursor:pointer; font-weight:600; transition:.3s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-back:hover { transform: translateY(-2px); }
+
+  .form-container { background:#fff; border-radius:12px; padding:32px; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .dark .form-container { background:#1f2937; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+
+  .lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow:0 20px 40px rgba(2,6,23,.1); }
+  .dark .lift:hover { box-shadow:0 20px 40px rgba(0,0,0,.35); }
+
+  .err { margin-top:6px; font-size:12px; color:#ef4444; }
+</style>
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <div class="overview-header">
+        <div>
+          <p class="overview-label"><i class="fas fa-chart-line mr-2"></i>Wafid Automation</p>
+          <h1>Create Appointment</h1>
+        </div>
+        <a href="{% url 'home' %}" class="btn-back"><i class="fas fa-arrow-left"></i>Backs</a>
+      </div>
+
+      {% if messages %}
+        <div class="mb-4 space-y-2">
+          {% for message in messages %}
+            <div class="p-3 rounded bg-blue-50 border border-blue-200 dark:bg-gray-800 dark:border-gray-700 shadow text-sm text-blue-700 dark:text-blue-400">
+                {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="form-container lift">
+        <form id="appointmentForm" method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="section-header"><h3>Location & Travel</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Country <span class="text-red-500">*</span></label>
+              {{ form.country }}
+              {% if form.country.errors %}<div class="err">{{ form.country.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City <span class="text-red-500">*</span></label>
+  {{ form.city }}
+  {% if form.city.errors %}<div class="err">{{ form.city.errors|striptags }}</div>{% endif %}
+</div>
+
+<div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Center <span class="text-red-500">*</span>
+  </label>
+  {{ form.center }}
+  {% if form.center.errors %}<div class="err">{{ form.center.errors|striptags }}</div>{% endif %}
+
+  <!-- Selected center info -->
+  <div id="selectedCenterInfo"
+       class="hidden mt-4 text-center bg-blue-50 dark:bg-gray-800 border border-blue-200 dark:border-gray-700 rounded-xl p-4">
+    <h4 class="text-lg font-semibold text-gray-800 dark:text-white" id="centerNameText"></h4>
+    <p class="text-xl font-bold text-blue-600 dark:text-blue-400 mt-1" id="centerPriceText"></p>
+  </div>
+</div>
+
+            <div >
+  <label class=" text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Referance By <span class="text-red-500">*</span>
+  </label>
+
+  <input
+    type="text"
+    value="{{ request.user.username }}"
+    readonly
+    class="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200"
+  >
+
+  <input type="hidden" name="referance_by" value="{{ request.user.id }}">
+
+  {% if form.referance_by.errors %}
+    <div class="err">{{ form.referance_by.errors|striptags }}</div>
+  {% endif %}
+</div>
+
+<div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Reffer By <span class="text-red-500">*</span>
+  </label>
+  {{ form.reffer_by }}
+  {% if form.reffer_by.errors %}
+    <div class="err">{{ form.reffer_by.errors|striptags }}</div>
+  {% endif %}
+</div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Traveling To <span class="text-red-500">*</span></label>
+                {{ form.traveled_country }}
+                {% if form.traveled_country.errors %}<div class="err">{{ form.traveled_country.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Personal Information</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name <span class="text-red-500">*</span></label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}<div class="err">{{ form.first_name.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name <span class="text-red-500">*</span></label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}<div class="err">{{ form.last_name.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date Of Birth <span class="text-red-500">*</span></label>
+              {{ form.dob }}
+              {% if form.dob.errors %}<div class="err">{{ form.dob.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nationality <span class="text-red-500">*</span></label>
+              {{ form.nationality }}
+              {% if form.nationality.errors %}<div class="err">{{ form.nationality.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gender <span class="text-red-500">*</span></label>
+              {{ form.gender }}
+              {% if form.gender.errors %}<div class="err">{{ form.gender.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Marital Status <span class="text-red-500">*</span></label>
+              {{ form.marital_status }}
+              {% if form.marital_status.errors %}<div class="err">{{ form.marital_status.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Passport Information</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Passport No <span class="text-red-500">*</span>
+  </label>
+  {{ form.passport_no }}
+  {% if form.passport_no.errors %}<div class="err">{{ form.passport_no.errors|striptags }}</div>{% endif %}
+</div>
+
+<div>
+  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+    Confirm Passport No <span class="text-red-500">*</span>
+  </label>
+  {{ form.confirm_passport_no }}
+  {% if form.confirm_passport_no.errors %}<div class="err">{{ form.confirm_passport_no.errors|striptags }}</div>{% endif %}
+</div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Issue Place <span class="text-red-500">*</span></label>
+                {{ form.passport_issue_place }}
+                {% if form.passport_issue_place.errors %}<div class="err">{{ form.passport_issue_place.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Passport Issue Date <span class="text-red-500">*</span></label>
+              {{ form.passport_issue_date }}
+              {% if form.passport_issue_date.errors %}<div class="err">{{ form.passport_issue_date.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Passport Expiry Date <span class="text-red-500">*</span></label>
+              {{ form.passport_expiry_date }}
+              {% if form.passport_expiry_date.errors %}<div class="err">{{ form.passport_expiry_date.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Visa & Job Details</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Visa Type <span class="text-red-500">*</span></label>
+              {{ form.visa_type }}
+              {% if form.visa_type.errors %}<div class="err">{{ form.visa_type.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Applied Position <span class="text-red-500">*</span></label>
+              {{ form.applied_position }}
+              {% if form.applied_position.errors %}<div class="err">{{ form.applied_position.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="section-header"><h3>Contact Details</h3></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">National ID <span class="text-red-500">*</span></label>
+              {{ form.national_id }}
+              {% if form.national_id.errors %}<div class="err">{{ form.national_id.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email <span class="text-red-500">*</span></label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="err">{{ form.email.errors|striptags }}</div>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone <span class="text-red-500">*</span></label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<div class="err">{{ form.phone.errors|striptags }}</div>{% endif %}
+              </div>
+          </div>
+
+          <div class="flex items-center gap-3 my-8 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+            {{ form.confirm_terms }}
+            <label for="id_confirm_terms" class="text-sm text-gray-700 dark:text-gray-300">
+              I confirm that the information provided is accurate and matches the passport. <span class="text-red-500">*</span>
+            </label>
+            {% if form.confirm_terms.errors %}<div class="err">{{ form.confirm_terms.errors|striptags }}</div>{% endif %}
+          </div>
+
+          <div class="flex justify-end gap-3">
+            <a href="{% url 'home' %}" class="btn-secondary"><i class="fas fa-times"></i>Cancel</a>
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i>Submit Appointment</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const countrySelect = document.getElementById("id_country");
+    const citySelect = document.getElementById("id_city");
+    const centerSelect = document.getElementById("id_center");
+
+    const selectedCenterInfo = document.getElementById("selectedCenterInfo");
+    const centerNameText = document.getElementById("centerNameText");
+    const centerPriceText = document.getElementById("centerPriceText");
+
+    function resetSelect(selectElement, placeholder) {
+        selectElement.innerHTML = `<option value="">${placeholder}</option>`;
+    }
+
+    function hideCenterInfo() {
+        if (selectedCenterInfo) {
+            selectedCenterInfo.classList.add("hidden");
+        }
+    }
+
+    function showCenterInfo() {
+        const selectedOption = centerSelect.options[centerSelect.selectedIndex];
+
+        if (!selectedOption || !selectedOption.value) {
+            hideCenterInfo();
+            return;
+        }
+
+        const centerName = selectedOption.getAttribute("data-name") || selectedOption.textContent;
+        const centerPrice = selectedOption.getAttribute("data-price") || "N/A";
+
+        centerNameText.textContent = centerName;
+        centerPriceText.textContent = `Price: ${centerPrice}`;
+
+        selectedCenterInfo.classList.remove("hidden");
+    }
+
+    function loadCities(countryId, selectedCityId = "") {
+        resetSelect(citySelect, "Select City");
+        resetSelect(centerSelect, "Select Center");
+        hideCenterInfo();
+
+        if (!countryId) return;
+
+        fetch(`/accounts/ajax/load-cities/?country=${countryId}`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(city => {
+                    const option = document.createElement("option");
+                    option.value = city.id;
+                    option.textContent = city.name;
+
+                    if (String(selectedCityId) === String(city.id)) {
+                        option.selected = true;
+                    }
+
+                    citySelect.appendChild(option);
+                });
+            })
+            .catch(error => {
+                console.error("City load error:", error);
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Failed to load cities."
+                });
+            });
+    }
+
+    function loadCenters(cityId, selectedCenterId = "") {
+        resetSelect(centerSelect, "Select Center");
+        hideCenterInfo();
+
+        if (!cityId) return;
+
+        fetch(`/accounts/ajax/load-centers/?city=${cityId}`)
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(center => {
+                    const option = document.createElement("option");
+                    option.value = center.id;
+                    option.textContent = center.name;
+
+                    // important
+                    option.setAttribute("data-name", center.name);
+                    option.setAttribute("data-price", center.price);
+
+                    if (String(selectedCenterId) === String(center.id)) {
+                        option.selected = true;
+                    }
+
+                    centerSelect.appendChild(option);
+                });
+
+                if (selectedCenterId) {
+                    showCenterInfo();
+                }
+            })
+            .catch(error => {
+                console.error("Center load error:", error);
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Failed to load centers."
+                });
+            });
+    }
+
+    if (countrySelect) {
+        countrySelect.addEventListener("change", function () {
+            loadCities(this.value);
+        });
+    }
+
+    if (citySelect) {
+        citySelect.addEventListener("change", function () {
+            loadCenters(this.value);
+        });
+    }
+
+    if (centerSelect) {
+        centerSelect.addEventListener("change", function () {
+            showCenterInfo();
+        });
+    }
+
+    if (countrySelect && countrySelect.value) {
+        const currentCity = citySelect ? citySelect.value : "";
+        loadCities(countrySelect.value, currentCity);
+
+        if (currentCity) {
+            const currentCenter = centerSelect ? centerSelect.value : "";
+            setTimeout(function () {
+                loadCenters(currentCity, currentCenter);
+            }, 300);
+        }
+    }
+});
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const passportInput = document.getElementById("id_passport_no");
+    const confirmPassportInput = document.getElementById("id_confirm_passport_no");
+
+    // Function to remove spaces from input
+    function removeSpaces(input) {
+      if (!input) return;
+
+      input.addEventListener("input", function () {
+        this.value = this.value.replace(/\s/g, "");
+      });
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === " ") {
+          e.preventDefault();
+        }
+      });
+    }
+
+    // Function to auto capitalize the input (passport number)
+    function capitalizeInput(input) {
+      if (!input) return;
+
+      input.addEventListener("input", function () {
+        this.value = this.value.toUpperCase();  // Auto capitalize the input value
+      });
+    }
+
+    removeSpaces(passportInput);
+    removeSpaces(confirmPassportInput);
+
+    capitalizeInput(passportInput);  // Apply auto capitalization to passport number field
+    capitalizeInput(confirmPassportInput);  // Apply auto capitalization to confirm passport number field
+  });
+</script>

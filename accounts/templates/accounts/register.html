@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block auth_content %}
+<div class="flex justify-center items-center min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div class="w-full max-w-lg px-6 py-8 bg-white dark:bg-gray-800 shadow-lg rounded-lg">
+        <h4 class="text-3xl font-semibold text-center text-gray-900 dark:text-white mb-6">
+            Create Account
+        </h4>
+
+        <!-- Django messages (errors / success) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Username Input -->
+            <div class="mb-4">
+                <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="username"
+                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Choose a username"
+                    required
+                >
+            </div>
+
+            <!-- Email Input -->
+            <div class="mb-4">
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Enter email address"
+                    required
+                >
+            </div>
+
+            <!-- Agent Dropdown -->
+            <div class="mb-4">
+                <label for="agent" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Agent</label>
+                <select
+                    name="agent"
+                    id="agent"
+                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                >
+                    <option value="">Select Agent</option>
+                    {% for agent in agents %}
+                        <option value="{{ agent.id }}">{{ agent.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Password Input -->
+            <div class="mb-4">
+                <label for="password1" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Password</label>
+                <input
+                    type="password"
+                    name="password1"
+                    id="password1"
+                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Create password"
+                    required
+                >
+            </div>
+
+            <!-- Confirm Password Input -->
+            <div class="mb-6">
+                <label for="password2" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Confirm Password</label>
+                <input
+                    type="password"
+                    name="password2"
+                    id="password2"
+                    class="mt-2 w-full px-4 py-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Confirm password"
+                    required
+                >
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="w-full py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+            >
+                <i class="bi bi-person-plus mr-2"></i> Create Account
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-gray-500 dark:text-gray-400">
+                Already have an account? 
+                <a href="{% url 'login' %}" class="text-blue-600 hover:text-blue-700 dark:text-blue-400">Login</a>
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

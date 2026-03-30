@@ -1,0 +1,246 @@
+{% load static %}
+ 
+  
+  
+  <!-- HEADER -->
+<script>
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
+
+  
+</head>
+
+
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-gray-200/70 dark:border-gray-700/70">
+    <div class="glass">
+      <div class=" mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+
+          <!-- Left: Sidebar Toggle + Logo -->
+          <div class="flex items-center gap-3">
+            <!-- Sidebar toggle -->
+            <button id="sidebarToggle"
+              class="p-2 rounded-xl hover:bg-gray-100/80 dark:hover:bg-gray-700/60 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-bars text-lg"></i>
+            </button>
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+              <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-2.5 rounded-xl shadow-md">
+                <i class="fas fa-cube text-lg"></i>
+              </div>
+              <div class="leading-tight">
+                <h1 class="text-xl font-extrabold text-gray-900 dark:text-gray-100 tracking-tight">SlipFlow</h1>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="flex items-center gap-1 sm:gap-1">
+           
+            <div>
+              <button 
+                class="group flex items-center gap-3 rounded-2xl px-3 py-2
+                       hover:bg-gray-100/70 dark:hover:bg-gray-700/40
+                       transition-colors">
+
+                <!-- Balance + DateTime -->
+                <div class="hidden sm:flex items-center gap-3">
+
+                  <!-- Balance pill -->
+                  <div
+                    class="flex items-center gap-2 rounded-full border border-gray-200
+                           bg-white px-3 py-1.5 shadow-sm
+                           dark:border-gray-700 dark:bg-gray-800">
+                    <span class="text-[13px] font-semibold dark:text-gray-400">
+                      Balance
+                    </span>
+                    {% if request.user.balance >= 0 %}
+  <span id="balanceText"
+        class="text-sm font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400">
+    +{{ request.user.balance }}
+  </span>
+{% else %}
+  <span id="balanceText"
+        class="text-sm font-extrabold tracking-tight text-red-600 dark:text-red-400">
+    {{ request.user.balance }}
+  </span>
+{% endif %}
+                  </div>
+
+                  <!-- DateTime pill -->
+                  <div
+                    class="flex items-center gap-2 rounded-full border border-gray-200
+                           bg-white px-3 py-1.5 shadow-sm
+                           dark:border-gray-700 dark:bg-gray-800">
+                   
+                    <span id="dateTimeText"
+                      class="text-sm font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">
+                      --:-- --
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Mobile: compact single line -->
+                <div class="sm:hidden flex flex-col items-end leading-tight">
+                  <span class="text-xs font-bold text-red-600 dark:text-red-400" id="balanceTextMobile"> {{ request.user.balance }}</span>
+                  <span class="text-[11px] text-gray-500 dark:text-gray-400" id="dateTimeTextMobile">--:--</span>
+                </div>
+
+                
+              </button>
+            </div>
+
+            <!-- Theme toggle -->
+            <button id="themeToggle"
+              class="p-2 rounded-xl   transition-colors  dark:text-gray-200">
+              <i class="fas fa-sun inline dark:hidden"></i>
+              <i class="fas fa-moon hidden dark:inline"></i>
+            </button>
+
+            <!-- Profile dropdown -->
+            <div class="relative">
+              <button id="profileBtn"
+                class="flex items-center gap-3 p-2 rounded-2xl   transition-colors">
+
+                <div class="relative">
+                  <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-fuchsia-600 rounded-full flex items-center justify-center text-white font-extrabold shadow-md">
+                    H
+                  </div>
+                  <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-gray-800"></span>
+                </div>
+              </button>
+
+              <!-- Dropdown -->
+              <div id="profileMenu"
+                class="hidden dropdown-anim absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-gray-200/70 dark:border-gray-700/70 bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl shadow-xl">
+                <div class="px-4 py-3 border-b border-gray-200/70 dark:border-gray-700/70">
+                  <p class="text-sm font-extrabold text-gray-900 dark:text-white">{{ request.user.username }}</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">{{ request.user.email }}</p>
+                </div>
+
+                <div class="px-4 py-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="statusText">Online</span>
+                  </div>
+                  <button id="statusToggle"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 hover:opacity-90">
+                    Toggle
+                  </button>
+                </div>
+
+                <div class="py-2">
+                  <button id="profileAction"
+                    class="w-full px-4 py-2.5 text-left text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100/80 dark:hover:bg-gray-700/60">
+                    <i class="fas fa-user mr-2"></i>Profile
+                  </button>
+
+                   <button id="logoutAction" class="w-full px-4 py-2.5 text-left text-sm font-semibold text-red-700 dark:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10">
+                   <a href="{% url "logout" %}" 
+                    >
+                    <i class="fas fa-right-from-bracket mr-2"></i>Logout
+                  </a>
+                   
+                   </button> 
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <!-- SIDEBAR -->
+<aside id="sidebar" class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 z-40 sidebar-transition bg-white/90 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200/70 dark:border-gray-700/70 shadow-2xl overflow-y-auto nice-scroll">
+  <nav class="p-3 space-y-1">
+    <!-- Dashboard link -->
+    <a href="{% url 'home' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="dashboardLink">
+      <i class="fas fa-table-columns w-5 text-blue-600 dark:text-blue-300"></i>
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Done Slip link -->
+    <a href="{% url 'done' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="doneSlipLink">
+      <i class="fas fa-check-square w-5 text-emerald-600 dark:text-emerald-300"></i>
+      <span>Done Slip</span>
+    </a>
+    <!-- Pending Slip link -->
+    {% if request.user.role.name == "admin" %}
+<a href="{% url 'pending_slip' %}"
+      class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold
+              text-gray-800 dark:text-gray-100
+              hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors"
+      id="pendingSlipLink">
+        <i class="fas fa-clock w-5 text-amber-600 dark:text-amber-300"></i>
+        <span>Pending Slip</span>
+    </a>
+
+<a href="{% url 'error' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Error Slip</span>
+    </a>
+
+
+    <a href="{% url 'transection' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Transection</span>
+    </a>
+  
+{% endif %}
+
+      
+
+    <!-- Error Slip link -->
+    
+     <!-- My Bill -->
+    <a href="{% url 'bill' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>My Bill</span>
+    </a>
+
+    <a href="{% url 'city' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Center Price</span>
+    </a>
+
+    {% comment %} <a href="{% url 'need-center' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Need Center</span>
+    </a>
+
+    <a href="{% url 'need-center' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Status</span>
+    </a>
+
+    <a href="{% url 'need-center' %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="errorSlipLink">
+      <i class="fas fa-exclamation-triangle w-5 text-amber-600 dark:text-amber-300"></i>
+      <span>Total Delivery</span>
+    </a> {% endcomment %}
+    
+    <div class="my-3 border-t border-gray-200/70 dark:border-gray-700/70"></div>
+
+    <!-- Settings link -->
+    {% comment %} <a href="#" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-gray-800 dark:text-gray-100 hover:bg-gray-100/80 dark:hover:bg-gray-800/60 transition-colors" id="settingsLink">
+      <i class="fas fa-gear w-5 text-gray-600 dark:text-gray-300"></i>
+      <span>Settings</span>
+    </a> {% endcomment %}
+
+    <!-- Logout link -->
+    <a href="{% url "logout" %}" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors" id="logoutLink">
+      <i class="fas fa-right-from-bracket w-5"></i>
+      <span>Logout</span>
+    </a>
+  </nav>
+</aside>
+
+  

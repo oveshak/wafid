@@ -1,0 +1,710 @@
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-xs tracking-wide text-slate-500 dark:text-slate-400 uppercase">Overview</p>
+          <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Pending Slip List</h1>
+        </div>
+      </div>
+
+      <section class="mt-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Center Slot Grid</h2>
+        </div>
+
+        <form method="GET" class="px-5 py-4 border-b border-slate-200 dark:border-slate-700">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-200">Select City</label>
+              <select name="city" onchange="this.form.submit()"
+                class="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-gray-900 px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">Select City</option>
+                {% for city in cities %}
+                  <option value="{{ city.id }}" {% if selected_city == city.id|stringformat:"s" %}selected{% endif %}>
+                    {{ city.name }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-200">Start Date</label>
+              <input type="date" name="start_date" value="{{ selected_start_date }}"
+                class="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-gray-900 px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-200">End Date</label>
+              <input type="date" name="end_date" value="{{ selected_end_date }}"
+                class="w-full rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-gray-900 px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200">
+            </div>
+
+            <div class="flex items-end gap-2">
+              <button type="submit"
+                class="w-full rounded-md bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-sm font-medium text-white">
+                Filter
+              </button>
+              <a href="{% url 'pending_slip' %}"
+                class="w-full text-center rounded-md bg-slate-500 hover:bg-slate-600 px-4 py-2.5 text-sm font-medium text-white">
+                Reset
+              </a>
+            </div>
+          </div>
+        </form>
+
+        {% if selected_city %}
+          <div id="slotGridWrapper" class="px-5 py-5 border-b border-slate-200 dark:border-slate-700">
+            <div class="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Center Slot Grid</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  Selected city-এর under থাকা সব center-এর slip slot আকারে দেখানো হচ্ছে।
+                </p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="min-w-[2200px] w-full border-collapse text-left text-sm bg-white dark:bg-gray-800">
+                <thead>
+                  <tr>
+                    <th class="sticky left-0 z-20 min-w-[70px] border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 px-3 py-3 text-center text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">#</th>
+                    <th class="sticky left-[70px] z-20 min-w-[200px] border border-slate-300 dark:border-slate-700 bg-amber-300 px-3 py-3 text-center text-sm font-extrabold text-slate-900">Center Name</th>
+                    {% for i in slot_range %}
+                      <th class="min-w-[160px] border border-slate-300 dark:border-slate-700 bg-amber-300 px-3 py-3 text-center text-sm font-extrabold text-slate-900">
+                        SLOT-{{ forloop.counter|stringformat:"02d" }}
+                      </th>
+                    {% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for group in grouped_centers %}
+                    {% for row in group.rows %}
+                      <tr class="{% if not forloop.first %}extra-row center-{{ group.center.id }} hidden{% endif %}">
+                        <td class="sticky left-0 z-10 border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-3 text-center text-xs font-semibold text-slate-500 dark:text-slate-300">
+                          {% if forloop.first %}
+                            {{ forloop.parentloop.counter }}
+                          {% endif %}
+                        </td>
+
+                        <td class="sticky left-[70px] z-10 border border-slate-300 dark:border-slate-700 bg-white dark:bg-gray-800 px-3 py-3 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                          {% if forloop.first %}
+                            {{ group.center.name }}
+                            <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                              Total Slip:
+                              <span class="total-slip-count">{{ group.total_slips }}</span>
+                            </div>
+                            {% if group.total_slips == 0 %}
+                              <div class="mt-1 text-[11px] text-red-500">
+                                No pending slip
+                              </div>
+                            {% endif %}
+                          {% endif %}
+                        </td>
+
+                        {% comment %} {% for slip in row %}
+                          <td class="border border-slate-300 dark:border-slate-700 bg-sky-50 dark:bg-sky-950/40 px-3 py-3 align-top">
+                            <div class="space-y-1">
+
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center rounded-md bg-blue-100 dark:bg-blue-900/40 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                                  {{ slip.center|default:"-" }}
+                                </span>
+                              </div>
+
+                              <div>
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                                  {{ slip.first_name|default:"No Name" }} {{ slip.last_name|default:"" }}
+                                </p>
+                              </div>
+
+                              <div class="space-y-1 text-[11px]">
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  <span class="font-semibold text-slate-700 dark:text-slate-200">Passport:</span>
+                                  {{ slip.passport_no|default:"-" }}
+                                </p>
+
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  <span class="font-semibold text-slate-700 dark:text-slate-200">Reference:</span>
+                                  {{ slip.referance_by.username|default:"-" }}
+                                </p>
+
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  
+                                {{ slip.created_at|date:"d M Y h:i A" }}
+                                </p>
+                              </div>
+
+                              <div class="pt-1 flex items-center gap-2">
+
+                                <a href="{% url 'pay_now' slip.id %}"
+                                  class="inline-flex w-full items-center justify-center rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                                  onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+                                  view 
+                                </a>
+
+                                <a href="{% url 'pay_now' slip.id %}"
+                                  class="inline-flex w-full items-center justify-center rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                                  onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+                                  Pay 
+                                </a>
+                              </div>
+
+                
+                              <div class="pt-1 flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    class="inline-flex w-full items-center justify-center rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700 transition-colors shadow-sm"
+                                    onclick="cancelSlip(this, {{ slip.id }}, '{{ slip.passport_no|escapejs }}')"
+                                  >
+                                    Cancel Slip
+                                  </button>
+                              </div>
+                            </div>
+
+                  
+                          </td>
+                        {% endfor %} {% endcomment %}
+                        {% for slip in row %}
+                          <td class="slip-cell border border-slate-300 dark:border-slate-700 bg-sky-50 dark:bg-sky-950/40 px-3 py-3 align-top">
+                            <div class="space-y-1">
+
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center rounded-md bg-blue-100 dark:bg-blue-900/40 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300">
+                                  {{ slip.center|default:"-" }}
+                                </span>
+                              </div>
+
+                              <div>
+                                <p class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                                  {{ slip.first_name|default:"No Name" }} {{ slip.last_name|default:"" }}
+                                </p>
+                              </div>
+
+                              <div class="space-y-1 text-[11px]">
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  <span class="font-semibold text-slate-700 dark:text-slate-200">Passport:</span>
+                                  {{ slip.passport_no|default:"-" }}
+                                </p>
+
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  <span class="font-semibold text-slate-700 dark:text-slate-200">Reference:</span>
+                                  {{ slip.referance_by.username|default:"-" }}
+                                </p>
+
+                                <p class="text-slate-600 dark:text-slate-300">
+                                  {{ slip.created_at|date:"d M Y h:i A" }}
+                                </p>
+                              </div>
+
+                              <div class="pt-1 flex items-center gap-2">
+                                <a href="{% url 'pay_now' slip.id %}"
+                                  class="inline-flex w-full items-center justify-center rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                                  onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+                                  View
+                                </a>
+
+                                <a href="{% url 'pay_now' slip.id %}"
+                                  class="inline-flex w-full items-center justify-center rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                                  onclick="return confirm('Start automation for passport {{ slip.passport_no }}?')">
+                                  Pay
+                                </a>
+                              </div>
+
+                              <div class="pt-1 flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  class="inline-flex w-full items-center justify-center rounded-md bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700 transition-colors shadow-sm"
+                                  onclick="cancelSlip(this, {{ slip.id }}, '{{ slip.passport_no|escapejs }}')">
+                                  Cancel Slip
+                                </button>
+                              </div>
+
+                            </div>
+                          </td>
+                        {% endfor %}
+
+                        {% with row_len=row|length %}
+                          {% if row_len < 18 %}
+                            {% for i in slot_range %}
+                              {% if forloop.counter > row_len %}
+                                <td class="border border-slate-300 dark:border-slate-700"></td>
+                              {% endif %}
+                            {% endfor %}
+                          {% endif %}
+                        {% endwith %}
+                      </tr>
+                    {% endfor %}
+
+                    {% if group.extra_rows > 0 %}
+                      <tr>
+                        <td colspan="20" class="border border-slate-300 dark:border-slate-700 px-4 py-3 text-center bg-slate-50 dark:bg-slate-900">
+                          <button type="button"
+                            onclick="toggleCenterRows('{{ group.center.id }}', this)"
+                            class="inline-flex items-center rounded-md bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white">
+                            See More
+                          </button>
+                        </td>
+                      </tr>
+                    {% endif %}
+                  {% empty %}
+                    <tr>
+                      <td colspan="20" class="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+                        No pending slips found for this city.
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        {% else %}
+          <div class="px-5 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Please select a city to view center-wise slot layout.
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+  function toggleCenterRows(centerId, button) {
+    const rows = document.querySelectorAll('.center-' + centerId);
+    let hasHiddenRow = false;
+
+    rows.forEach(function(row) {
+      if (row.classList.contains('hidden')) {
+        hasHiddenRow = true;
+      }
+    });
+
+    rows.forEach(function(row) {
+      if (hasHiddenRow) {
+        row.classList.remove('hidden');
+      } else {
+        row.classList.add('hidden');
+      }
+    });
+
+    button.textContent = hasHiddenRow ? 'See Less' : 'See More';
+  }
+</script>
+
+{% comment %} 
+<script>
+    function cancelSlip(slipId) {
+        if (confirm('Start automation for passport {{ slip.passport_no }}?')) {
+            // Make an AJAX request to cancel the slip
+            fetch(`/cancel-slip/${slipId}/`, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Update the UI or reload the page
+                alert(data.message);  // Display success message
+                window.location.reload();  // Reload the page
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Something went wrong. Please try again.');
+            });
+        }
+    }
+</script> {% endcomment %}
+
+
+{% comment %} <script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function cancelSlip(slipId, passportNo) {
+    if (!confirm(`Cancel slip for passport ${passportNo}?`)) {
+      return;
+    }
+
+    fetch(`/accounts/cancel-slip/${slipId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify({})
+    })
+    .then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+      return data;
+    })
+    .then((data) => {
+      alert(data.message);
+      window.location.reload();
+    })
+    .catch((error) => {
+      console.error("Cancel error:", error);
+      alert(error.message || "Something went wrong.");
+    });
+  }
+</script> {% endcomment %}
+
+{% comment %} <script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function cancelSlip(slipId, passportNo) {
+    if (!confirm(`Cancel slip for passport ${passportNo}?`)) {
+      return;
+    }
+
+    const button = document.getElementById(`cancel-btn-${slipId}`);
+    const row = document.getElementById(`slip-row-${slipId}`);
+    const status = document.getElementById(`slip-status-${slipId}`);
+
+    if (button) {
+      button.disabled = true;
+      button.innerText = "Cancelling...";
+      button.classList.remove("bg-red-600", "hover:bg-red-700");
+      button.classList.add("bg-gray-400", "cursor-not-allowed");
+    }
+
+    fetch(`/accounts/cancel-slip/${slipId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify({})
+    })
+    .then(async (response) => {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (e) {
+        data = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    })
+    .then((data) => {
+      // row remove without page reload
+      if (row) {
+        row.style.transition = "all 0.3s ease";
+        row.style.opacity = "0";
+        row.style.transform = "translateX(20px)";
+
+        setTimeout(() => {
+          row.remove();
+        }, 300);
+      }
+
+      alert(data.message || "Slip cancelled successfully.");
+    })
+    .catch((error) => {
+      console.error("Cancel error:", error);
+      alert(error.message || "Something went wrong.");
+
+      if (button) {
+        button.disabled = false;
+        button.innerText = "Cancel Slip";
+        button.classList.remove("bg-gray-400", "cursor-not-allowed");
+        button.classList.add("bg-red-600", "hover:bg-red-700");
+      }
+
+      if (status) {
+        status.innerText = "Pending";
+      }
+    });
+  }
+</script> {% endcomment %}
+
+{% comment %} <script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function cancelSlip(button, slipId, passportNo) {
+    if (!confirm(`Cancel slip for passport ${passportNo}?`)) {
+      return;
+    }
+
+    const row = button.closest("tr");
+    const status = row ? row.querySelector(".slip-status") : null;
+
+    button.disabled = true;
+    button.innerText = "Cancelling...";
+    button.classList.remove("bg-red-600", "hover:bg-red-700");
+    button.classList.add("bg-gray-400", "cursor-not-allowed");
+
+    fetch(`/accounts/cancel-slip/${slipId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify({})
+    })
+    .then(async (response) => {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (e) {}
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    })
+    .then((data) => {
+      if (row) {
+        row.style.transition = "all 0.3s ease";
+        row.style.opacity = "0";
+        row.style.transform = "translateX(20px)";
+
+        setTimeout(() => {
+          row.remove();
+        }, 300);
+      }
+
+      alert(data.message || "Slip cancelled successfully.");
+    })
+    .catch((error) => {
+      console.error("Cancel error:", error);
+      alert(error.message || "Something went wrong.");
+
+      button.disabled = false;
+      button.innerText = "Cancel Slip";
+      button.classList.remove("bg-gray-400", "cursor-not-allowed");
+      button.classList.add("bg-red-600", "hover:bg-red-700");
+
+      if (status) {
+        status.innerText = "Pending";
+      }
+    });
+  }
+</script> {% endcomment %}
+{% comment %} <script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function cancelSlip(button, slipId, passportNo) {
+    if (!confirm(`Cancel slip for passport ${passportNo}?`)) {
+      return;
+    }
+
+    const cell = button.closest(".slip-cell");
+    const row = button.closest("tr");
+
+    button.disabled = true;
+    button.innerText = "Cancelling...";
+    button.classList.remove("bg-red-600", "hover:bg-red-700");
+    button.classList.add("bg-gray-400", "cursor-not-allowed");
+
+    fetch(`/accounts/cancel-slip/${slipId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify({})
+    })
+    .then(async (response) => {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (e) {}
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    })
+    .then((data) => {
+      if (cell) {
+        cell.style.transition = "all 0.3s ease";
+        cell.style.opacity = "0";
+        cell.style.transform = "scale(0.95)";
+
+        setTimeout(() => {
+          cell.remove();
+
+          // যদি row-তে আর কোনো slip cell না থাকে,
+          // চাইলে পুরো row remove করতে পারো
+          
+        }, 300);
+      }
+
+      alert(data.message || "Slip cancelled successfully.");
+    })
+    .catch((error) => {
+      console.error("Cancel error:", error);
+      alert(error.message || "Something went wrong.");
+
+      button.disabled = false;
+      button.innerText = "Cancel Slip";
+      button.classList.remove("bg-gray-400", "cursor-not-allowed");
+      button.classList.add("bg-red-600", "hover:bg-red-700");
+    });
+  }
+</script> {% endcomment %}
+
+
+<script>
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  function cancelSlip(button, slipId, passportNo) {
+    if (!confirm(`Cancel slip for passport ${passportNo}?`)) {
+      return;
+    }
+
+    const cell = button.closest(".slip-cell");
+    const row = button.closest("tr");
+    const totalSlipCountEl = row ? row.querySelector(".total-slip-count") : null;
+    const noPendingEl = row ? row.querySelector(".no-pending-text") : null;
+
+    button.disabled = true;
+    button.innerText = "Cancelling...";
+    button.classList.remove("bg-red-600", "hover:bg-red-700");
+    button.classList.add("bg-gray-400", "cursor-not-allowed");
+
+    fetch(`/accounts/cancel-slip/${slipId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify({})
+    })
+    .then(async (response) => {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch (e) {}
+
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed");
+      }
+
+      return data;
+    })
+    .then((data) => {
+      if (cell) {
+        cell.style.transition = "all 0.3s ease";
+        cell.style.opacity = "0";
+        cell.style.transform = "scale(0.95)";
+
+        setTimeout(() => {
+          cell.remove();
+
+          if (totalSlipCountEl) {
+            let currentCount = parseInt(totalSlipCountEl.innerText) || 0;
+            currentCount = Math.max(0, currentCount - 1);
+            totalSlipCountEl.innerText = currentCount;
+
+            if (currentCount === 0 && noPendingEl) {
+              noPendingEl.classList.remove("hidden");
+            }
+          }
+        }, 300);
+      }
+
+      alert(data.message || "Slip cancelled successfully.");
+    })
+    .catch((error) => {
+      console.error("Cancel error:", error);
+      alert(error.message || "Something went wrong.");
+
+      button.disabled = false;
+      button.innerText = "Cancel Slip";
+      button.classList.remove("bg-gray-400", "cursor-not-allowed");
+      button.classList.add("bg-red-600", "hover:bg-red-700");
+    });
+  }
+</script>
+
+
+<style>
+  .hidden {
+    display: none;
+  }
+</style>
+
+

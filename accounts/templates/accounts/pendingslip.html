@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Pending Slips{% endblock %}
+
+{% block content %}
+{% include "header.html" %}
+{% include "accounts/partials/slip_list.html" with slips=slips status_label=status_label %}
+{% endblock %}

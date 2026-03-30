@@ -1,0 +1,189 @@
+ <main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Page wrapper -->
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+      
+      <!-- Page Header -->
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">
+          LIST
+        </p>
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white">City</h1>
+      </div>
+
+      <!-- Blue Header Bar -->
+      <div class="bg-blue-600 dark:bg-blue-700 text-white px-6 py-4 rounded-t-lg mb-0">
+        <h2 class="text-lg font-semibold flex items-center gap-2">
+          <i class="fas fa-building"></i>City
+        </h2>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-gray-600 dark:text-gray-400">Show</span>
+          <select class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+          <span class="text-sm text-gray-600 dark:text-gray-400">entries</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-gray-600 dark:text-gray-400">Search:</span>
+          <input type="text" placeholder="Search..." class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-white dark:bg-gray-800 rounded-b-lg shadow-sm border border-t-0 border-gray-200 dark:border-gray-700">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-gray-100 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                <th class="px-6 py-4 text-left w-12">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider cursor-pointer hover:text-gray-900 dark:hover:text-white">
+                  <i class="fas fa-arrow-up-down text-xs mr-2"></i>NO.
+                </th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">NAME</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">TOTAL MEDICAL</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">PRICE</th>
+              </tr>
+            </thead>
+            {% comment %} <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">1</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Dhaka</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">181</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="{% url 'singlecity' %}" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">2</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Chittagong</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">11</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">3</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Sylhet</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">8</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">4</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Rajshahi</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">5</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">5</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Barishal</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">3</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">6</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Cumilla</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">8</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">7</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Cox's Bazar</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">5</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">8</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Chandpur</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">14</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4">
+                  <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">9</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">Sherpur</td>
+                <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">19</td>
+                <td class="px-6 py-4 text-sm text-right">
+                  <a href="#" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">View</a>
+                </td>
+              </tr>
+            </tbody> {% endcomment %}
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+  {% for item in city_data %}
+  <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+    <td class="px-6 py-4">
+      <input type="checkbox" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-blue-600 focus:ring-blue-500">
+    </td>
+    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">{{ forloop.counter }}</td>
+    <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">{{ item.name }}</td>
+    <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{{ item.total_medical }}</td>
+    <td class="px-6 py-4 text-sm text-right">
+      <a href="{% url 'singlecity' item.id %}" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">
+        View
+      </a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="5" class="px-6 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+      No city found.
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+
+</div>
+  </main>

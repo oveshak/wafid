@@ -1,0 +1,326 @@
+<!-- MAIN CONTENT -->
+{% comment %} <main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Page wrapper -->
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Header Section -->
+      <div class="flex justify-between items-start mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">
+            BILL DETAILS
+          </p>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Bill #01kfhz5b</h1>
+        </div>
+        <div class="flex gap-3">
+          <a href="{% url 'bill' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>Back to My Bills
+          </a>
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fas fa-print"></i>Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Bill Information Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8 mb-8 border border-gray-200 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-8">Bill Information</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <!-- Left Column -->
+          <div class="space-y-8">
+            <!-- Bill To -->
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Bill To:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">Bappy97</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">bappy97</p>
+            </div>
+
+            <!-- Created By -->
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Created By:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">kayesh2025</p>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="space-y-8">
+            <!-- Bill ID -->
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Bill ID:</p>
+              <p class="text-lg font-mono text-gray-900 dark:text-white">#01kfhz5b</p>
+            </div>
+
+            <!-- Period -->
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Period:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">22/01/2026 - 22/01/2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+          <!-- Created Date -->
+          <div>
+            <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Created Date:</p>
+            <p class="text-lg font-bold text-gray-900 dark:text-white">22/01/2026 04:24 PM</p>
+          </div>
+
+          <!-- Status -->
+          <div>
+            <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Status:</p>
+            <span class="inline-block bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-4 py-1.5 rounded-full text-sm font-semibold">Sent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Items Table -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div class="p-8 border-b border-gray-200 dark:border-gray-700">
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Bill Items</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-gray-100 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">NO.</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">SLIP ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">CREATE</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">NAME</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">PASSPORT</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">TYPE</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">CITY</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">MEDICAL CENTER</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">USER</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">PRICE (BDT)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">1</td>
+                <td class="px-6 py-4 text-sm"><code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs text-gray-900 dark:text-gray-100 font-mono">01kf57qb</code></td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">17/01/2026 05:44 PM</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">MD IMRAN MIA</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">A01456682</td>
+                <td class="px-6 py-4 text-sm">
+                  <span class="inline-block bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 px-2 py-1 rounded text-xs font-semibold">SUPER_URGENT</span>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">Dhaka</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">Malancha Medical Services Ltd.</td>
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">Bappy97</td>
+                <td class="px-6 py-4 text-sm font-bold text-gray-900 dark:text-gray-100">+2,500.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Total Row -->
+        <div class="bg-gray-50 dark:bg-gray-700/50 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div class="flex justify-end items-center gap-4">
+            <p class="text-lg font-bold text-gray-900 dark:text-white">Total:</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white">+2,500.00</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+</div> 
+  </main> {% endcomment %}
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+  <div class="mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-6">
+
+      <div class="flex justify-between items-start mb-8">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">
+            BILL DETAILS
+          </p>
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+            {% if bill %}
+              Bill #{{ bill.bill_id }}
+            {% else %}
+              Bill Details
+            {% endif %}
+          </h1>
+        </div>
+
+        <div class="flex gap-3">
+          <a href="{% url 'bill' %}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>Back to My Bills
+          </a>
+          {% if bill %}
+          <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold transition-colors flex items-center gap-2">
+            <i class="fas fa-print"></i>Print
+          </button>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if access_denied %}
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8 mb-8 border border-gray-200 dark:border-gray-700">
+        <p class="text-red-600 dark:text-red-400 font-semibold">Access denied.</p>
+      </div>
+
+      {% elif bill and slip %}
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8 mb-8 border border-gray-200 dark:border-gray-700">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-8">Bill Information</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="space-y-8">
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Bill To:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">
+                {% if slip.referance_by %}
+                  {{ slip.referance_by.username }}
+                {% else %}
+                  -
+                {% endif %}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Created By:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">
+                {% if bill.bill_from %}
+                  {% comment %} {{ bill.bill_from.username }} {% endcomment %}
+                  Admin
+                {% else %}
+                  -
+                {% endif %}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Bill ID:</p>
+              <p class="text-lg font-mono text-gray-900 dark:text-white">#{{ bill.bill_id }}</p>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Period:</p>
+              <p class="text-lg font-bold text-gray-900 dark:text-white">
+                {{ bill.created_date|date:"d/m/Y" }} - {{ bill.created_date|date:"d/m/Y" }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
+          <div>
+            <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Created Date:</p>
+            <p class="text-lg font-bold text-gray-900 dark:text-white">
+              {{ bill.created_date|date:"d/m/Y h:i A" }}
+            </p>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Status:</p>
+            {% if bill.status == "PAID" %}
+              <span class="inline-block bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 px-4 py-1.5 rounded-full text-sm font-semibold">Paid</span>
+            {% elif bill.status == "PENDING" %}
+              <span class="inline-block bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 px-4 py-1.5 rounded-full text-sm font-semibold">Pending</span>
+            {% else %}
+              <span class="inline-block bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 px-4 py-1.5 rounded-full text-sm font-semibold">Cancelled</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div class="p-8 border-b border-gray-200 dark:border-gray-700">
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Bill Items</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="bg-gray-100 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">NO.</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">SLIP ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">CREATE</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">NAME</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">PASSPORT</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">TYPE</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">CITY</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">MEDICAL CENTER</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">USER</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider">PRICE (BDT)</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">1</td>
+
+                <td class="px-6 py-4 text-sm">
+                  <code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs text-gray-900 dark:text-gray-100 font-mono">
+                    {{ slip.id }}
+                  </code>
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {{ slip.created_at|date:"d/m/Y h:i A" }}
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {{ slip.first_name }} {{ slip.last_name }}
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {{ slip.passport_no }}
+                </td>
+
+                <td class="px-6 py-4 text-sm">
+                  <span class="inline-block bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 px-2 py-1 rounded text-xs font-semibold">
+                    {{ slip.visa_type }}
+                  </span>
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {% if slip.city %}{{ slip.city.name }}{% else %}-{% endif %}
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {% if slip.center %}{{ slip.center.name }}{% else %}-{% endif %}
+                </td>
+
+                <td class="px-6 py-4 text-sm text-gray-900 dark:text-gray-100">
+                  {% if slip.referance_by %}
+                    {{ slip.referance_by.username }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+
+                <td class="px-6 py-4 text-sm font-bold text-gray-900 dark:text-gray-100">
+                  {{ bill.total_amount|floatformat:2 }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-gray-700/50 px-6 py-4 border-t border-gray-200 dark:border-gray-700">
+          <div class="flex justify-end items-center gap-4">
+            <p class="text-lg font-bold text-gray-900 dark:text-white">Total:</p>
+            <p class="text-2xl font-bold text-gray-900 dark:text-white">
+              {{ bill.total_amount|floatformat:2 }} BDT
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {% else %}
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8 mb-8 border border-gray-200 dark:border-gray-700">
+        <p class="text-gray-600 dark:text-gray-400 font-semibold">Bill not found.</p>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</main>

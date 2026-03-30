@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block auth_content %}
+<div class="flex justify-center items-center min-h-screen bg-gray-100 dark:bg-gray-900">
+    <div class="w-full max-w-md px-6 py-8 bg-white dark:bg-gray-800 shadow-lg rounded-lg">
+        <h4 class="text-2xl font-semibold text-center text-gray-900 dark:text-white mb-6">
+            Login to your account
+        </h4>
+
+        <!-- Django messages (errors, success, etc.) -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="username"
+                    class="mt-2 w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Enter username"
+                    required
+                >
+            </div>
+
+            <div class="mb-6 relative">
+                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    class="mt-2 w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+                    placeholder="Enter password"
+                    required
+                >
+                <button type="button" id="toggle-password" class="mt-3 absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                    <i class="bi bi-eye-slash"></i>
+                </button>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full py-2.5 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
+            >
+                <i class="bi bi-box-arrow-in-right mr-1"></i> Login
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-gray-500 dark:text-gray-400">
+                No account? <a href="{% url 'register' %}" class="text-blue-600 hover:text-blue-700 dark:text-blue-400">Register</a>
+            </small>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="flex justify-center space-x-4 mt-6">
+            <a href="https://wa.me/yourphonenumber" target="_blank" class="social-icon text-green-600 dark:text-green-400">
+                <i class="bi bi-whatsapp text-2xl"></i>
+            </a>
+            <a href="https://t.me/yourusername" target="_blank" class="social-icon text-blue-600 dark:text-blue-400">
+                <i class="bi bi-telegram text-2xl"></i>
+            </a>
+            <a href="https://www.facebook.com/yourprofile" target="_blank" class="social-icon text-blue-700 dark:text-blue-500">
+                <i class="bi bi-facebook text-2xl"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

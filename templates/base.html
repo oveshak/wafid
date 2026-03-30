@@ -1,0 +1,415 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}My App{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      [data-theme="dark"] {
+        color-scheme: dark;
+      }
+      [data-theme="light"] {
+        color-scheme: light;
+      }
+
+      /* Premium background */
+      .app-bg {
+        background:
+          radial-gradient(
+            1200px 600px at 10% 10%,
+            rgba(59, 130, 246, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 90% 20%,
+            rgba(236, 72, 153, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 500px at 30% 90%,
+            rgba(16, 185, 129, 0.12),
+            transparent 60%
+          );
+      }
+      .dark .app-bg {
+        background:
+          radial-gradient(
+            1200px 600px at 10% 10%,
+            rgba(59, 130, 246, 0.22),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 90% 20%,
+            rgba(236, 72, 153, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 500px at 30% 90%,
+            rgba(16, 185, 129, 0.14),
+            transparent 60%
+          );
+      }
+
+      /* Scrollbar */
+      .nice-scroll::-webkit-scrollbar {
+        height: 10px;
+        width: 10px;
+      }
+      .nice-scroll::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.6);
+        border-radius: 999px;
+      }
+      .dark .nice-scroll::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.35);
+      }
+
+      /* Glass */
+      .glass {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+      .dark .glass {
+        background: rgba(17, 24, 39, 0.65);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      /* Lift hover */
+      .lift {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(2, 6, 23, 0.1);
+      }
+      .dark .lift:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Active tab underline */
+      .nav-tab.active {
+        position: relative;
+      }
+      .nav-tab.active::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 6px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(59, 130, 246, 1),
+          rgba(236, 72, 153, 1)
+        );
+        opacity: 0.9;
+      }
+
+      /* Small dropdown animation */
+      .dropdown-anim {
+        transform-origin: top right;
+        animation: pop 0.12s ease-out;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.98);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Sidebar transition */
+      .sidebar-transition {
+        transition:
+          transform 0.3s ease,
+          margin-left 0.3s ease;
+      }
+
+      /* Page fade in */
+      .page-fade {
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            togglePassword.innerHTML = type === 'password' 
+                ? '<i class="bi bi-eye-slash"></i>' 
+                : '<i class="bi bi-eye"></i>';
+        });
+    });
+</script>
+
+<style>
+    /* Styling the social media icons */
+    .social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.2);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .social-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .social-icon i {
+        font-size: 24px;
+    }
+</style>
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body
+    class="app-bg bg-gray-50 dark:bg-gray-900 transition-colors duration-300"
+  >
+    {% block content %} {% if user.is_authenticated %}
+
+    <!-- ================= DASHBOARD LAYOUT ================= -->
+
+    {% else %}
+
+    <!-- ================= PUBLIC (LOGIN / REGISTER) ================= -->
+    <div class="min-vh-100 d-flex align-items-center justify-content-center">
+      <div class="w-100">{% block auth_content %}{% endblock %}</div>
+    </div>
+
+    {% endif %} {% endblock %}
+
+    
+    {% block extra_js %}{% endblock %}
+  
+
+
+
+<script>
+  // Function to highlight active nav link
+  function setActiveLink() {
+    const currentPage = window.location.pathname; // Get current page URL
+
+    // Reset active classes
+    document.querySelectorAll('.nav-btn').forEach(link => {
+      link.classList.remove('bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-200');
+    });
+
+    // Add active class to the current page link
+    if (currentPage.includes('home')) {
+      document.getElementById('dashboardLink').classList.add('bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-200');
+    } else if (currentPage.includes('done-slip')) {
+      document.getElementById('doneSlipLink').classList.add('bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-200');
+    } else if (currentPage.includes('error-slip')) {
+      document.getElementById('errorSlipLink').classList.add('bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-200');
+    } else if (currentPage.includes('settings')) {
+      document.getElementById('settingsLink').classList.add('bg-blue-100', 'dark:bg-blue-900', 'text-blue-700', 'dark:text-blue-200');
+    }
+  }
+
+  // Run the function when the page loads
+  window.onload = setActiveLink;
+</script>
+
+
+  <script>
+      // ===== Theme Toggle =====
+      const themeToggle = document.getElementById("themeToggle");
+      const html = document.documentElement;
+
+      const savedTheme = localStorage.getItem("theme") || "light";
+      html.setAttribute("data-theme", savedTheme);
+      if (savedTheme === "dark") html.classList.add("dark");
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = html.classList.toggle("dark");
+        const theme = isDark ? "dark" : "light";
+        html.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+      });
+
+      // ===== Sidebar Toggle =====
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const sidebar = document.getElementById("sidebar");
+      const mainContent = document.getElementById("mainContent");
+      let sidebarOpen = true;
+
+      function toggleSidebar() {
+        sidebarOpen = !sidebarOpen;
+        if (sidebarOpen) {
+          sidebar.style.transform = "translateX(0)";
+          mainContent.classList.remove("ml-0");
+          mainContent.classList.add("ml-64");
+        } else {
+          sidebar.style.transform = "translateX(-100%)";
+          mainContent.classList.remove("ml-64");
+          mainContent.classList.add("ml-0");
+        }
+      }
+
+      sidebarToggle.addEventListener("click", toggleSidebar);
+
+      // ===== Navigation =====
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const pageContents = document.querySelectorAll(".page-content");
+      let currentPage = "dashboard";
+
+      function showPage(pageId) {
+        // Hide all pages
+        pageContents.forEach((page) => page.classList.add("hidden"));
+
+        // Show selected page
+        const pageElement = document.getElementById(`${pageId}-page`);
+        if (pageElement) {
+          pageElement.classList.remove("hidden");
+        }
+
+        // Update active nav button
+        navBtns.forEach((btn) => {
+          btn.classList.remove(
+            "bg-blue-100",
+            "dark:bg-blue-900",
+            "text-blue-700",
+            "dark:text-blue-200",
+          );
+        });
+
+        const activeBtn = document.querySelector(`[data-page="${pageId}"]`);
+        if (activeBtn) {
+          activeBtn.classList.add(
+            "bg-blue-100",
+            "dark:bg-blue-900",
+            "text-blue-700",
+            "dark:text-blue-200",
+          );
+        }
+
+        currentPage = pageId;
+      }
+
+      // Add click handlers to navigation buttons
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pageId = btn.getAttribute("data-page");
+          if (pageId === "logout") {
+            alert("Logout action");
+          } else {
+            showPage(pageId);
+          }
+        });
+      });
+
+      // Initialize with dashboard page
+      showPage("dashboard");
+
+      // ===== Profile dropdown =====
+      const profileBtn = document.getElementById("profileBtn");
+      const profileMenu = document.getElementById("profileMenu");
+
+      profileBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle("hidden");
+      });
+
+      document.addEventListener("click", () => {
+        profileMenu.classList.add("hidden");
+      });
+
+      // ===== Status toggle =====
+      const statusToggle = document.getElementById("statusToggle");
+      const statusText = document.getElementById("statusText");
+      const statusDot = document.getElementById("statusDot");
+
+      let isOnline = true;
+      statusToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        isOnline = !isOnline;
+
+        if (isOnline) {
+          statusText.textContent = "Online";
+          statusDot.classList.remove("bg-gray-400");
+          statusDot.classList.add("bg-emerald-500");
+        } else {
+          statusText.textContent = "Offline";
+          statusDot.classList.remove("bg-emerald-500");
+          statusDot.classList.add("bg-gray-400");
+        }
+      });
+
+      // ===== Live Date & Time =====
+      const dateTimeText = document.getElementById("dateTimeText");
+      const dateTimeTextMobile = document.getElementById("dateTimeTextMobile");
+
+      function updateDateTime() {
+        const now = new Date();
+
+        const date = now.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+
+        const time = now.toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        });
+
+        dateTimeText.textContent = `${date} • ${time}`;
+        dateTimeTextMobile.textContent = `${date}`;
+      }
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+
+      // ===== Close dropdown on ESC =====
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          profileMenu.classList.add("hidden");
+        }
+      });
+
+      // Demo actions
+      document
+        .getElementById("profileAction")
+        .addEventListener("click", () => alert("Profile page open"));
+      document
+        .getElementById("logoutAction")
+        .addEventListener("click", () => alert("Logout action"));
+    </script>
+
+</body>
+</html>

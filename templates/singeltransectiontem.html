@@ -1,0 +1,1995 @@
+{% comment %} 
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 dark:bg-gray-900 transition-colors duration-300">
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="border-b border-slate-200 px-4 sm:px-6 py-4">
+          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition">
+                <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+                </svg>
+              </button>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">JUNAYED - BABU</h2>
+
+              <button class="w-10 h-10 rounded-full border border-slate-200 text-indigo-500 flex items-center justify-center hover:bg-slate-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9.594 3.94-.09.542A3.75 3.75 0 0 1 6.75 7.5a3.75 3.75 0 0 1 2.754 3.018l.09.542.09-.542A3.75 3.75 0 0 1 12.75 7.5 3.75 3.75 0 0 1 9.684 4.482l-.09-.542ZM17.25 8.25h.008v.008h-.008V8.25ZM15.75 15h.008v.008h-.008V15ZM12.75 18h.008v.008h-.008V18ZM8.25 15h.008v.008H8.25V15ZM15 3h6v6"/>
+                </svg>
+              </button>
+
+              <button class="w-10 h-10 rounded-full border border-slate-200 text-indigo-500 flex items-center justify-center hover:bg-slate-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19a6 6 0 1 0-12 0m16.5-7.5a3 3 0 1 0-6 0m8.25 7.5a6.001 6.001 0 0 0-4.5-5.798M9 11.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600 px-4 py-3 text-sm font-semibold hover:bg-indigo-100 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.75V17.25A2.25 2.25 0 0 0 5.25 19.5h13.5A2.25 2.25 0 0 0 21 17.25v-1.5M7.5 10.5 12 6m0 0 4.5 4.5M12 6v10.5"/>
+                </svg>
+                Add Bulk Entries
+              </button>
+
+              <button class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-slate-700 px-4 py-3 text-sm font-semibold hover:bg-slate-50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4.5 16.5v1.125A2.625 2.625 0 0 0 7.125 20.25h9.75A2.625 2.625 0 0 0 19.5 17.625V16.5"/>
+                </svg>
+                Reports
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-6">
+          <!-- Filter Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Duration: All Time</option>
+            </select>
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Types: All</option>
+            </select>
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Contacts: All</option>
+            </select>
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Members: All</option>
+            </select>
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Payment Modes: All</option>
+            </select>
+            <select class="h-11 rounded-xl border border-slate-200 px-4 text-sm focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 outline-none">
+              <option>Categories: All</option>
+            </select>
+          </div>
+
+          <!-- Search + Actions -->
+          <div class="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+            <div class="flex-1 max-w-xl">
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  placeholder="Search by remark or amount..."
+                  class="w-full h-12 rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+              <button class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+                </svg>
+                Cash In
+              </button>
+              <button class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700 transition shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+                </svg>
+                Cash Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-500">Cash In</p>
+                  <h3 class="text-3xl font-extrabold text-slate-900 mt-1">200,000</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-500">Cash Out</p>
+                  <h3 class="text-3xl font-extrabold text-slate-900 mt-1">243,500</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-500">Net Balance</p>
+                  <h3 class="text-3xl font-extrabold text-rose-500 mt-1">-43,500</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Header Info -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p class="text-sm text-slate-500">Showing 1 - 50 of 50 entries</p>
+            <div class="flex items-center gap-2">
+              <select class="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:ring-2 focus:ring-indigo-200">
+                <option>Page 1</option>
+              </select>
+              <span class="text-sm text-slate-500">of 1</span>
+              <button class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center hover:bg-slate-50">
+                <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button class="w-10 h-10 rounded-lg border border-slate-200 flex items-center justify-center hover:bg-slate-50">
+                <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="min-w-[1100px] w-full text-sm">
+              <thead class="bg-slate-100 text-slate-600">
+                <tr>
+                  <th class="px-4 py-4 text-left font-semibold w-12">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </th>
+                  <th class="px-4 py-4 text-left font-semibold">Date & Time</th>
+                  <th class="px-4 py-4 text-left font-semibold">Details</th>
+                  <th class="px-4 py-4 text-left font-semibold">Category</th>
+                  <th class="px-4 py-4 text-left font-semibold">Mode</th>
+                  <th class="px-4 py-4 text-left font-semibold">Bill</th>
+                  <th class="px-4 py-4 text-left font-semibold">Amount</th>
+                  <th class="px-4 py-4 text-left font-semibold">Balance</th>
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-4 py-4 align-top">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="font-semibold text-slate-900">01 Mar, 2026</div>
+                    <div class="text-slate-500 mt-1">02:45 PM</div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium text-slate-800">
+                    25-02-2026 26 ABU SAYED A01951375 MEDSCAPLAB
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                      MEDICAL+SLIP
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium">Cash</td>
+                  <td class="px-4 py-4 align-top text-slate-500">—</td>
+                  <td class="px-4 py-4 align-top font-bold text-rose-500">5,000</td>
+                  <td class="px-4 py-4 align-top font-semibold text-slate-700">-43,500</td>
+                </tr>
+
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-4 py-4 align-top">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="font-semibold text-slate-900">01 Mar, 2026</div>
+                    <div class="text-slate-500 mt-1">02:44 PM</div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium text-slate-800">
+                    22-02-2026 15 NORUL ISLAM A19814908...
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                      MEDICAL+SLIP
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium">Cash</td>
+                  <td class="px-4 py-4 align-top text-slate-500">—</td>
+                  <td class="px-4 py-4 align-top font-bold text-rose-500">5,000</td>
+                  <td class="px-4 py-4 align-top font-semibold text-slate-700">-38,500</td>
+                </tr>
+
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-4 py-4 align-top">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="font-semibold text-slate-900">01 Mar, 2026</div>
+                    <div class="text-slate-500 mt-1">02:44 PM</div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium text-slate-800">
+                    PAYMENT
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="inline-flex rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                      PAYMENT
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium">BKASH</td>
+                  <td class="px-4 py-4 align-top text-slate-500">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739 11.318 19.8a3.375 3.375 0 0 1-4.773-4.773l7.058-7.058a2.25 2.25 0 1 1 3.182 3.182l-7.058 7.058a1.125 1.125 0 1 1-1.591-1.591l6.364-6.364"/>
+                      </svg>
+                      <span>1 Attachment</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-bold text-emerald-600">10,000</td>
+                  <td class="px-4 py-4 align-top font-semibold text-slate-700">-33,500</td>
+                </tr>
+
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-4 py-4 align-top">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="font-semibold text-slate-900">16 Feb, 2026</div>
+                    <div class="text-slate-500 mt-1">12:46 PM</div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium text-slate-800">
+                    08-02-2026 49 SAMSO UDDIN EM0513559 MEDSCA...
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                      MEDICAL+SLIP
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium">Cash</td>
+                  <td class="px-4 py-4 align-top text-slate-500">—</td>
+                  <td class="px-4 py-4 align-top font-bold text-rose-500">5,000</td>
+                  <td class="px-4 py-4 align-top font-semibold text-slate-700">-43,500</td>
+                </tr>
+
+                <tr class="hover:bg-slate-50 transition">
+                  <td class="px-4 py-4 align-top">
+                    <input type="checkbox" class="rounded border-slate-300">
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="font-semibold text-slate-900">05 Feb, 2026</div>
+                    <div class="text-slate-500 mt-1">12:40 PM</div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium text-slate-800">
+                    PAYMENT
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="inline-flex rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                      PAYMENT
+                    </span>
+                  </td>
+                  <td class="px-4 py-4 align-top font-medium">BKASH</td>
+                  <td class="px-4 py-4 align-top text-slate-500">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739 11.318 19.8a3.375 3.375 0 0 1-4.773-4.773l7.058-7.058a2.25 2.25 0 1 1 3.182 3.182l-7.058 7.058a1.125 1.125 0 1 1-1.591-1.591l6.364-6.364"/>
+                      </svg>
+                      <span>1 Attachment</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top font-bold text-emerald-600">20,000</td>
+                  <td class="px-4 py-4 align-top font-semibold text-slate-700">-38,500</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+  </main> {% endcomment %}
+
+
+{% comment %} 
+
+  {% load humanize %}
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 bg-slate-50 dark:bg-gray-900 transition-colors duration-300 min-h-screen">
+  <section class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl shadow-sm overflow-hidden">
+    
+    <!-- Header -->
+    <div class="border-b border-slate-200 dark:border-gray-700 px-4 sm:px-6 py-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="window.history.back()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5 text-slate-700 dark:text-gray-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+          </button>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              {{ selected_user.username|upper }}
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+              Current Balance: 
+              <span class="font-semibold {% if current_balance < 0 %}text-rose-500{% elif current_balance > 0 %}text-emerald-600{% else %}text-slate-500 dark:text-gray-300{% endif %}">
+                {{ current_balance|floatformat:2|intcomma }}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 px-4 py-3 text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.75V17.25A2.25 2.25 0 0 0 5.25 19.5h13.5A2.25 2.25 0 0 0 21 17.25v-1.5M7.5 10.5 12 6m0 0 4.5 4.5M12 6v10.5"/>
+            </svg>
+            Add Bulk Entries
+          </button>
+
+          <button type="button" onclick="exportExcel()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-4 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4.5 16.5v1.125A2.625 2.625 0 0 0 7.125 20.25h9.75A2.625 2.625 0 0 0 19.5 17.625V16.5"/>
+            </svg>
+            Reports
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-6 space-y-6">
+
+      {% if messages %}
+        <div class="space-y-3">
+          {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-sm font-medium
+              {% if message.tags == 'success' %}
+                bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800
+              {% elif message.tags == 'error' %}
+                bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800
+              {% else %}
+                bg-slate-50 dark:bg-gray-700 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-gray-600
+              {% endif %}
+            ">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Filter Form -->
+      <form id="ledgerFilterForm" method="get" class="space-y-4">
+        <input type="hidden" name="export" id="exportInput" value="">
+
+        <!-- Filter Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
+          <select name="duration" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if duration == "all" %}selected{% endif %}>Duration: All Time</option>
+            <option value="today" {% if duration == "today" %}selected{% endif %}>Duration: Today</option>
+            <option value="7days" {% if duration == "7days" %}selected{% endif %}>Duration: Last 7 Days</option>
+            <option value="30days" {% if duration == "30days" %}selected{% endif %}>Duration: Last 30 Days</option>
+            <option value="90days" {% if duration == "90days" %}selected{% endif %}>Duration: Last 90 Days</option>
+          </select>
+
+          <select name="type" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if ledger_type == "all" %}selected{% endif %}>Types: All</option>
+            <option value="CASHIN" {% if ledger_type == "CASHIN" %}selected{% endif %}>Types: Cash In</option>
+            <option value="CASHOUT" {% if ledger_type == "CASHOUT" %}selected{% endif %}>Types: Cash Out</option>
+          </select>
+
+          <select name="contact" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if contact == "all" %}selected{% endif %}>Contacts: All</option>
+            <option value="TRANSACTION" {% if contact == "TRANSACTION" %}selected{% endif %}>Contacts: Transaction</option>
+            <option value="MYBILL" {% if contact == "MYBILL" %}selected{% endif %}>Contacts: MyBill</option>
+          </select>
+
+          <select name="member" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if member == "all" %}selected{% endif %}>Members: All</option>
+            <option value="SUCCESS" {% if member == "SUCCESS" %}selected{% endif %}>Members: Success</option>
+            <option value="PAID" {% if member == "PAID" %}selected{% endif %}>Members: Paid</option>
+            <option value="CANCELLED" {% if member == "CANCELLED" %}selected{% endif %}>Members: Cancelled</option>
+            <option value="ADJUSTMENT" {% if member == "ADJUSTMENT" %}selected{% endif %}>Members: Adjustment</option>
+          </select>
+
+          <select name="payment_mode" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if payment_mode == "all" %}selected{% endif %}>Payment Modes: All</option>
+            <option value="CASH" {% if payment_mode == "CASH" %}selected{% endif %}>Payment Modes: Cash</option>
+            <option value="BKASH" {% if payment_mode == "BKASH" %}selected{% endif %}>Payment Modes: Bkash</option>
+            <option value="NAGAD" {% if payment_mode == "NAGAD" %}selected{% endif %}>Payment Modes: Nagad</option>
+            <option value="BANK" {% if payment_mode == "BANK" %}selected{% endif %}>Payment Modes: Bank</option>
+            <option value="MANUAL" {% if payment_mode == "MANUAL" %}selected{% endif %}>Payment Modes: Manual</option>
+            <option value="SYSTEM" {% if payment_mode == "SYSTEM" %}selected{% endif %}>Payment Modes: System</option>
+          </select>
+
+          <select name="category" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if category == "all" %}selected{% endif %}>Categories: All</option>
+            <option value="TRANSACTION" {% if category == "TRANSACTION" %}selected{% endif %}>Categories: Transaction</option>
+            <option value="BILL_PAID" {% if category == "BILL_PAID" %}selected{% endif %}>Categories: Bill Paid</option>
+            <option value="BILL_CANCELLED" {% if category == "BILL_CANCELLED" %}selected{% endif %}>Categories: Bill Cancelled</option>
+            <option value="BILL_ADJUSTMENT" {% if category == "BILL_ADJUSTMENT" %}selected{% endif %}>Categories: Bill Adjustment</option>
+          </select>
+        </div>
+
+        <!-- Search + Actions -->
+        <div class="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+          <div class="flex-1 max-w-xl">
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="ledgerSearchInput"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search by remark, bill id or amount..."
+                class="w-full h-12 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 pl-12 pr-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition shadow-sm">
+              Filter
+            </button>
+
+            <button type="button" onclick="resetLedgerFilters()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-5 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition shadow-sm">
+              Reset
+            </button>
+
+            <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+              Cash In
+            </button>
+
+            <button type="button" onclick="openBillModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+              Cash Out
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash In</p>
+              <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1">{{ total_cash_in|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash Out</p>
+              <h3 class="text-3xl font-extrabold text-rose-600 dark:text-rose-300 mt-1">{{ total_cash_out|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Net Change</p>
+              <h3 class="text-3xl font-extrabold {% if net_change < 0 %}text-rose-500{% elif net_change > 0 %}text-emerald-600{% else %}text-slate-900 dark:text-white{% endif %} mt-1">
+                {{ net_change|floatformat:2|intcomma }}
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Header Info -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-sm text-slate-500 dark:text-gray-400">
+          Showing {{ page_obj.start_index }} - {{ page_obj.end_index }} of {{ page_obj.paginator.count }} entries
+        </p>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          {% if page_obj.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+              </svg>
+            </a>
+          {% endif %}
+
+          <span class="px-4 h-10 rounded-lg border border-slate-200 dark:border-gray-700 inline-flex items-center text-sm text-slate-600 dark:text-gray-300">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+          </span>
+
+          {% if page_obj.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-gray-700">
+        <table class="min-w-[1100px] w-full text-sm">
+          <thead class="bg-slate-100 dark:bg-gray-900 text-slate-600 dark:text-gray-300">
+            <tr>
+              <th class="px-4 py-4 text-left font-semibold w-12">
+                <input type="checkbox" id="selectAllRows" onclick="toggleAllRows(this)" class="rounded border-slate-300 dark:border-gray-600">
+              </th>
+              <th class="px-4 py-4 text-left font-semibold">Date & Time</th>
+              <th class="px-4 py-4 text-left font-semibold">Details</th>
+              <th class="px-4 py-4 text-left font-semibold">Category</th>
+              <th class="px-4 py-4 text-left font-semibold">Mode</th>
+              <th class="px-4 py-4 text-left font-semibold">Ref / Bill</th>
+              <th class="px-4 py-4 text-left font-semibold">Amount</th>
+              <th class="px-4 py-4 text-left font-semibold">Balance</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+            {% for row in page_obj %}
+              <tr class="hover:bg-slate-50 dark:hover:bg-gray-700/50 transition">
+                <td class="px-4 py-4 align-top">
+                  <input type="checkbox" class="row-checkbox rounded border-slate-300 dark:border-gray-600">
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  <div class="font-semibold text-slate-900 dark:text-white">{{ row.created_at|date:"d M, Y" }}</div>
+                  <div class="text-slate-500 dark:text-gray-400 mt-1">{{ row.created_at|date:"h:i A" }}</div>
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-800 dark:text-gray-100 max-w-[360px]">
+                  <div class="line-clamp-2">{{ row.details }}</div>
+                  <div class="mt-2 text-xs text-slate-400 dark:text-gray-500">
+                    {{ row.source }} • {{ row.status }}
+                  </div>
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  {% if row.category == "TRANSACTION" %}
+                    <span class="inline-flex rounded-lg bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      TRANSACTION
+                    </span>
+                  {% elif row.category == "BILL_PAID" %}
+                    <span class="inline-flex rounded-lg bg-rose-50 dark:bg-rose-900/20 px-2.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                      BILL PAID
+                    </span>
+                  {% elif row.category == "BILL_CANCELLED" %}
+                    <span class="inline-flex rounded-lg bg-blue-50 dark:bg-blue-900/20 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                      BILL CANCELLED
+                    </span>
+                  {% else %}
+                    <span class="inline-flex rounded-lg bg-indigo-50 dark:bg-indigo-900/20 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      BILL ADJUSTMENT
+                    </span>
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-700 dark:text-gray-200">
+                  {{ row.payment_mode_label }}
+                </td>
+
+                <td class="px-4 py-4 align-top text-slate-500 dark:text-gray-400">
+                  {% if row.attachment_url %}
+                    <a href="{{ row.attachment_url }}" target="_blank" class="text-indigo-600 dark:text-indigo-300 hover:underline">
+                      {{ row.attachment_text }}
+                    </a>
+                  {% else %}
+                    {{ row.reference }}
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-bold {% if row.type == 'CASHIN' %}text-emerald-600 dark:text-emerald-300{% else %}text-rose-500 dark:text-rose-300{% endif %}">
+                  {% if row.type == "CASHIN" %}+{% else %}-{% endif %}{{ row.amount|floatformat:2|intcomma }}
+                </td>
+
+                <td class="px-4 py-4 align-top font-semibold text-slate-700 dark:text-gray-200">
+                  {{ row.balance_after|floatformat:2|intcomma }}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="8" class="px-4 py-12 text-center text-slate-500 dark:text-gray-400">
+                  No ledger entry found.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bulk Transaction Modal -->
+<div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-4xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Add Bulk Cash In Entries</h3>
+      <button type="button" onclick="closeBulkModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="bulk_create">
+
+      <div id="bulkRows" class="space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row">
+          <div class="md:col-span-3">
+            <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+          <div class="md:col-span-3">
+            <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+              <option value="CASH">Cash</option>
+              <option value="BKASH">Bkash</option>
+              <option value="NAGAD">Nagad</option>
+              <option value="BANK">Bank</option>
+              <option value="MANUAL">Manual</option>
+            </select>
+          </div>
+          <div class="md:col-span-5">
+            <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+          <div class="md:col-span-1">
+            <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-between">
+        <button type="button" onclick="addBulkRow()" class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-gray-700 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          + Add Row
+        </button>
+
+        <div class="flex gap-3">
+          <button type="button" onclick="closeBulkModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+            Cancel
+          </button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Save Transactions
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Bill Modal -->
+<div id="billModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Create Bill / Cash Out</h3>
+      <button type="button" onclick="closeBillModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_bill">
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Amount</label>
+        <input type="number" step="0.01" name="bill_total_amount" required class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Slips</label>
+        <input type="number" name="bill_total_slips" value="1" min="1" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Payment Mode</label>
+        <select name="bill_payment_mode" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="SYSTEM">System</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Status</label>
+        <select name="bill_status" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="PAID">Paid (Cash Out)</option>
+          <option value="PENDING">Pending</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 dark:bg-gray-900 border border-slate-200 dark:border-gray-700 p-3 text-sm text-slate-600 dark:text-gray-300">
+        Paid bill = cash out. Cancelled after paid = auto cash in.
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeBillModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          Cancel
+        </button>
+        <button type="submit" class="rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700">
+          Save Bill
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function exportExcel() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "excel";
+    form.submit();
+  }
+
+  function resetLedgerFilters() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "";
+
+    form.querySelectorAll("input[name='q'], select[name='duration'], select[name='type'], select[name='contact'], select[name='member'], select[name='payment_mode'], select[name='category']").forEach((field) => {
+      if (field.tagName === "SELECT") {
+        field.selectedIndex = 0;
+        field.disabled = true;
+      } else {
+        field.value = "";
+        field.disabled = true;
+      }
+    });
+
+    form.submit();
+  }
+
+  function openBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function addBulkRow() {
+    const container = document.getElementById("bulkRows");
+    const row = document.createElement("div");
+    row.className = "grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row";
+    row.innerHTML = `
+      <div class="md:col-span-3">
+        <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+      <div class="md:col-span-3">
+        <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="MANUAL">Manual</option>
+        </select>
+      </div>
+      <div class="md:col-span-5">
+        <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+      <div class="md:col-span-1">
+        <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+      </div>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeBulkRow(button) {
+    const rows = document.querySelectorAll(".bulk-row");
+    if (rows.length === 1) {
+      rows[0].querySelectorAll("input").forEach(input => input.value = "");
+      rows[0].querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+      return;
+    }
+    button.closest(".bulk-row").remove();
+  }
+
+  function openBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function toggleAllRows(source) {
+    document.querySelectorAll(".row-checkbox").forEach((checkbox) => {
+      checkbox.checked = source.checked;
+    });
+  }
+
+  window.addEventListener("click", function(e) {
+    const bulkModal = document.getElementById("bulkModal");
+    const billModal = document.getElementById("billModal");
+
+    if (e.target === bulkModal) {
+      closeBulkModal();
+    }
+    if (e.target === billModal) {
+      closeBillModal();
+    }
+  });
+</script> {% endcomment %}
+
+
+
+
+
+
+{% comment %} 
+{% load humanize %}
+
+<main id="mainContent" class="ml-64 sidebar-transition pt-4 pb-8 bg-slate-50 dark:bg-gray-900 transition-colors duration-300 min-h-screen">
+  <section class="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl shadow-sm overflow-hidden">
+
+    <div class="border-b border-slate-200 dark:border-gray-700 px-4 sm:px-6 py-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="window.history.back()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5 text-slate-700 dark:text-gray-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+          </button>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              {{ selected_user.username|upper }}
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+              Current Balance:
+              <span class="font-semibold {% if current_balance < 0 %}text-rose-500{% elif current_balance > 0 %}text-emerald-600{% else %}text-slate-500 dark:text-gray-300{% endif %}">
+                {{ current_balance|floatformat:2|intcomma }}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 px-4 py-3 text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.75V17.25A2.25 2.25 0 0 0 5.25 19.5h13.5A2.25 2.25 0 0 0 21 17.25v-1.5M7.5 10.5 12 6m0 0 4.5 4.5M12 6v10.5"/>
+            </svg>
+            Add Bulk Entries
+          </button>
+
+          <button type="button" onclick="exportExcel()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-4 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4.5 16.5v1.125A2.625 2.625 0 0 0 7.125 20.25h9.75A2.625 2.625 0 0 0 19.5 17.625V16.5"/>
+            </svg>
+            Reports
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-6 space-y-6">
+
+      {% if messages %}
+        <div class="space-y-3">
+          {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-sm font-medium
+              {% if message.tags == 'success' %}
+                bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800
+              {% elif message.tags == 'error' %}
+                bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800
+              {% else %}
+                bg-slate-50 dark:bg-gray-700 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-gray-600
+              {% endif %}
+            ">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form id="ledgerFilterForm" method="get" class="space-y-4">
+        <input type="hidden" name="export" id="exportInput" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
+          <select name="duration" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if duration == "all" %}selected{% endif %}>Duration: All Time</option>
+            <option value="today" {% if duration == "today" %}selected{% endif %}>Duration: Today</option>
+            <option value="7days" {% if duration == "7days" %}selected{% endif %}>Duration: Last 7 Days</option>
+            <option value="30days" {% if duration == "30days" %}selected{% endif %}>Duration: Last 30 Days</option>
+            <option value="90days" {% if duration == "90days" %}selected{% endif %}>Duration: Last 90 Days</option>
+          </select>
+
+          <select name="type" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if ledger_type == "all" %}selected{% endif %}>Types: All</option>
+            <option value="CASHIN" {% if ledger_type == "CASHIN" %}selected{% endif %}>Types: Cash In</option>
+            <option value="CASHOUT" {% if ledger_type == "CASHOUT" %}selected{% endif %}>Types: Cash Out</option>
+          </select>
+
+          <select name="contact" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if contact == "all" %}selected{% endif %}>Contacts: All</option>
+            <option value="TRANSACTION" {% if contact == "TRANSACTION" %}selected{% endif %}>Contacts: Transaction</option>
+            <option value="MYBILL" {% if contact == "MYBILL" %}selected{% endif %}>Contacts: MyBill</option>
+          </select>
+
+          <select name="member" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if member == "all" %}selected{% endif %}>Members: All</option>
+            <option value="SUCCESS" {% if member == "SUCCESS" %}selected{% endif %}>Members: Success</option>
+            <option value="PAID" {% if member == "PAID" %}selected{% endif %}>Members: Paid</option>
+            <option value="CANCELLED" {% if member == "CANCELLED" %}selected{% endif %}>Members: Cancelled</option>
+            <option value="ADJUSTMENT" {% if member == "ADJUSTMENT" %}selected{% endif %}>Members: Adjustment</option>
+          </select>
+
+          <select name="payment_mode" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if payment_mode == "all" %}selected{% endif %}>Payment Modes: All</option>
+            <option value="CASH" {% if payment_mode == "CASH" %}selected{% endif %}>Payment Modes: Cash</option>
+            <option value="BKASH" {% if payment_mode == "BKASH" %}selected{% endif %}>Payment Modes: Bkash</option>
+            <option value="NAGAD" {% if payment_mode == "NAGAD" %}selected{% endif %}>Payment Modes: Nagad</option>
+            <option value="BANK" {% if payment_mode == "BANK" %}selected{% endif %}>Payment Modes: Bank</option>
+            <option value="MANUAL" {% if payment_mode == "MANUAL" %}selected{% endif %}>Payment Modes: Manual</option>
+            <option value="SYSTEM" {% if payment_mode == "SYSTEM" %}selected{% endif %}>Payment Modes: System</option>
+          </select>
+
+          <select name="category" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if category == "all" %}selected{% endif %}>Categories: All</option>
+            <option value="TRANSACTION" {% if category == "TRANSACTION" %}selected{% endif %}>Categories: Transaction</option>
+            <option value="BILL_PAID" {% if category == "BILL_PAID" %}selected{% endif %}>Categories: Bill Paid</option>
+            <option value="BILL_CANCELLED" {% if category == "BILL_CANCELLED" %}selected{% endif %}>Categories: Bill Cancelled</option>
+            <option value="BILL_ADJUSTMENT" {% if category == "BILL_ADJUSTMENT" %}selected{% endif %}>Categories: Bill Adjustment</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+          <div class="flex-1 max-w-xl">
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="ledgerSearchInput"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search by remark, bill id or amount..."
+                class="w-full h-12 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 pl-12 pr-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition shadow-sm">
+              Filter
+            </button>
+
+            <button type="button" onclick="resetLedgerFilters()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-5 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition shadow-sm">
+              Reset
+            </button>
+
+            <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+              Cash In
+            </button>
+
+            <button type="button" onclick="openBillModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+              Cash Out
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash In</p>
+              <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1">{{ total_cash_in|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash Out</p>
+              <h3 class="text-3xl font-extrabold text-rose-600 dark:text-rose-300 mt-1">{{ total_cash_out|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Net Change</p>
+              <h3 class="text-3xl font-extrabold {% if net_change < 0 %}text-rose-500{% elif net_change > 0 %}text-emerald-600{% else %}text-slate-900 dark:text-white{% endif %} mt-1">
+                {{ net_change|floatformat:2|intcomma }}
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-sm text-slate-500 dark:text-gray-400">
+          Showing {{ page_obj.start_index }} - {{ page_obj.end_index }} of {{ page_obj.paginator.count }} entries
+        </p>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          {% if page_obj.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+              </svg>
+            </a>
+          {% endif %}
+
+          <span class="px-4 h-10 rounded-lg border border-slate-200 dark:border-gray-700 inline-flex items-center text-sm text-slate-600 dark:text-gray-300">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+          </span>
+
+          {% if page_obj.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-gray-700">
+        <table class="min-w-[1100px] w-full text-sm">
+          <thead class="bg-slate-100 dark:bg-gray-900 text-slate-600 dark:text-gray-300">
+            <tr>
+              <th class="px-4 py-4 text-left font-semibold w-12">
+                <input type="checkbox" id="selectAllRows" onclick="toggleAllRows(this)" class="rounded border-slate-300 dark:border-gray-600">
+              </th>
+              <th class="px-4 py-4 text-left font-semibold">Date & Time</th>
+              <th class="px-4 py-4 text-left font-semibold">Details</th>
+              <th class="px-4 py-4 text-left font-semibold">Category</th>
+              <th class="px-4 py-4 text-left font-semibold">Mode</th>
+              <th class="px-4 py-4 text-left font-semibold">Ref / Bill</th>
+              <th class="px-4 py-4 text-left font-semibold">Amount</th>
+              <th class="px-4 py-4 text-left font-semibold">Balance After Entry</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+            {% for row in page_obj %}
+              <tr class="hover:bg-slate-50 dark:hover:bg-gray-700/50 transition">
+                <td class="px-4 py-4 align-top">
+                  <input type="checkbox" class="row-checkbox rounded border-slate-300 dark:border-gray-600">
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  <div class="font-semibold text-slate-900 dark:text-white">{{ row.created_at|date:"d M, Y" }}</div>
+                  <div class="text-slate-500 dark:text-gray-400 mt-1">{{ row.created_at|date:"h:i A" }}</div>
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-800 dark:text-gray-100 max-w-[360px]">
+                  <div class="line-clamp-2">{{ row.details }}</div>
+                  <div class="mt-2 text-xs text-slate-400 dark:text-gray-500">
+                    {{ row.source }} • {{ row.status }}
+                  </div>
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  {% if row.category == "TRANSACTION" %}
+                    <span class="inline-flex rounded-lg bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      TRANSACTION
+                    </span>
+                  {% elif row.category == "BILL_PAID" %}
+                    <span class="inline-flex rounded-lg bg-rose-50 dark:bg-rose-900/20 px-2.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                      BILL PAID
+                    </span>
+                  {% elif row.category == "BILL_CANCELLED" %}
+                    <span class="inline-flex rounded-lg bg-blue-50 dark:bg-blue-900/20 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                      BILL CANCELLED
+                    </span>
+                  {% else %}
+                    <span class="inline-flex rounded-lg bg-indigo-50 dark:bg-indigo-900/20 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      BILL ADJUSTMENT
+                    </span>
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-700 dark:text-gray-200">
+                  {{ row.payment_mode_label }}
+                </td>
+
+                <td class="px-4 py-4 align-top text-slate-500 dark:text-gray-400">
+                  {% if row.attachment_url %}
+                    <a href="{{ row.attachment_url }}" target="_blank" class="text-indigo-600 dark:text-indigo-300 hover:underline">
+                      {{ row.attachment_text }}
+                    </a>
+                  {% else %}
+                    {{ row.reference }}
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-bold {% if row.type == 'CASHIN' %}text-emerald-600 dark:text-emerald-300{% else %}text-rose-500 dark:text-rose-300{% endif %}">
+                  {% if row.type == "CASHIN" %}+{% else %}-{% endif %}{{ row.amount|floatformat:2|intcomma }}
+                </td>
+
+                <td class="px-4 py-4 align-top font-semibold text-slate-700 dark:text-gray-200">
+                  {{ row.balance_after|floatformat:2|intcomma }}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="8" class="px-4 py-12 text-center text-slate-500 dark:text-gray-400">
+                  No ledger entry found.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-4xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Add Bulk Cash In Entries</h3>
+      <button type="button" onclick="closeBulkModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="bulk_create">
+
+      <div id="bulkRows" class="space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row">
+          <div class="md:col-span-3">
+            <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+          <div class="md:col-span-3">
+            <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+              <option value="CASH">Cash</option>
+              <option value="BKASH">Bkash</option>
+              <option value="NAGAD">Nagad</option>
+              <option value="BANK">Bank</option>
+              <option value="MANUAL">Manual</option>
+            </select>
+          </div>
+          <div class="md:col-span-5">
+            <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+          <div class="md:col-span-1">
+            <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-between">
+        <button type="button" onclick="addBulkRow()" class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-gray-700 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          + Add Row
+        </button>
+
+        <div class="flex gap-3">
+          <button type="button" onclick="closeBulkModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+            Cancel
+          </button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Save Transactions
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="billModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Create Bill / Cash Out</h3>
+      <button type="button" onclick="closeBillModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_bill">
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Amount</label>
+        <input type="number" step="0.01" name="bill_total_amount" required class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Slips</label>
+        <input type="number" name="bill_total_slips" value="1" min="1" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Payment Mode</label>
+        <select name="bill_payment_mode" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="SYSTEM">System</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Status</label>
+        <select name="bill_status" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="PAID">Paid (Cash Out)</option>
+          <option value="PENDING">Pending</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 dark:bg-gray-900 border border-slate-200 dark:border-gray-700 p-3 text-sm text-slate-600 dark:text-gray-300">
+        Paid bill = cash out. Cancelled after paid = auto cash in.
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeBillModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          Cancel
+        </button>
+        <button type="submit" class="rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700">
+          Save Bill
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function exportExcel() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "excel";
+    form.submit();
+  }
+
+  function resetLedgerFilters() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "";
+
+    form.querySelectorAll("input[name='q'], select[name='duration'], select[name='type'], select[name='contact'], select[name='member'], select[name='payment_mode'], select[name='category']").forEach((field) => {
+      if (field.tagName === "SELECT") {
+        field.selectedIndex = 0;
+        field.disabled = true;
+      } else {
+        field.value = "";
+        field.disabled = true;
+      }
+    });
+
+    form.submit();
+  }
+
+  function openBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function addBulkRow() {
+    const container = document.getElementById("bulkRows");
+    const row = document.createElement("div");
+    row.className = "grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row";
+    row.innerHTML = `
+      <div class="md:col-span-3">
+        <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+      <div class="md:col-span-3">
+        <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="MANUAL">Manual</option>
+        </select>
+      </div>
+      <div class="md:col-span-5">
+        <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+      <div class="md:col-span-1">
+        <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+      </div>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeBulkRow(button) {
+    const rows = document.querySelectorAll(".bulk-row");
+    if (rows.length === 1) {
+      rows[0].querySelectorAll("input").forEach(input => input.value = "");
+      rows[0].querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+      return;
+    }
+    button.closest(".bulk-row").remove();
+  }
+
+  function openBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function toggleAllRows(source) {
+    document.querySelectorAll(".row-checkbox").forEach((checkbox) => {
+      checkbox.checked = source.checked;
+    });
+  }
+
+  window.addEventListener("click", function(e) {
+    const bulkModal = document.getElementById("bulkModal");
+    const billModal = document.getElementById("billModal");
+
+    if (e.target === bulkModal) {
+      closeBulkModal();
+    }
+    if (e.target === billModal) {
+      closeBillModal();
+    }
+  });
+</script> {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% load humanize %}
+
+<main id="mainContent" class="ml-64 sidebar-transition p-10 pb-8 bg-slate-50 dark:bg-gray-900 transition-colors duration-300 min-h-screen">
+  <section class="mx-auto px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl shadow-sm overflow-hidden">
+
+    <div class="border-b border-slate-200 dark:border-gray-700 px-4 sm:px-6 py-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="window.history.back()" class="w-10 h-10 rounded-full border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5 text-slate-700 dark:text-gray-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+          </button>
+
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              {{ selected_user.username|upper }}
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">
+              Current Balance:
+              <span class="font-semibold {% if current_balance < 0 %}text-rose-500{% elif current_balance > 0 %}text-emerald-600{% else %}text-slate-500 dark:text-gray-300{% endif %}">
+                {{ current_balance|floatformat:2|intcomma }}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 px-4 py-3 text-sm font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.75V17.25A2.25 2.25 0 0 0 5.25 19.5h13.5A2.25 2.25 0 0 0 21 17.25v-1.5M7.5 10.5 12 6m0 0 4.5 4.5M12 6v10.5"/>
+            </svg>
+            Add Bulk Entries
+          </button>
+
+          <button type="button" onclick="exportExcel()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-4 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4.5 16.5v1.125A2.625 2.625 0 0 0 7.125 20.25h9.75A2.625 2.625 0 0 0 19.5 17.625V16.5"/>
+            </svg>
+            Reports
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 sm:p-6 space-y-6">
+
+      {% if messages %}
+        <div class="space-y-3">
+          {% for message in messages %}
+            <div class="rounded-xl px-4 py-3 text-sm font-medium
+              {% if message.tags == 'success' %}
+                bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800
+              {% elif message.tags == 'error' %}
+                bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800
+              {% else %}
+                bg-slate-50 dark:bg-gray-700 text-slate-700 dark:text-gray-200 border border-slate-200 dark:border-gray-600
+              {% endif %}
+            ">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form id="ledgerFilterForm" method="get" class="space-y-4">
+        <input type="hidden" name="export" id="exportInput" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
+          <select name="duration" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if duration == "all" %}selected{% endif %}>Duration: All Time</option>
+            <option value="today" {% if duration == "today" %}selected{% endif %}>Duration: Today</option>
+            <option value="7days" {% if duration == "7days" %}selected{% endif %}>Duration: Last 7 Days</option>
+            <option value="30days" {% if duration == "30days" %}selected{% endif %}>Duration: Last 30 Days</option>
+            <option value="90days" {% if duration == "90days" %}selected{% endif %}>Duration: Last 90 Days</option>
+          </select>
+
+          <select name="type" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if ledger_type == "all" %}selected{% endif %}>Types: All</option>
+            <option value="CASHIN" {% if ledger_type == "CASHIN" %}selected{% endif %}>Types: Cash In</option>
+            <option value="CASHOUT" {% if ledger_type == "CASHOUT" %}selected{% endif %}>Types: Cash Out</option>
+          </select>
+
+          <select name="contact" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if contact == "all" %}selected{% endif %}>Contacts: All</option>
+            <option value="TRANSACTION" {% if contact == "TRANSACTION" %}selected{% endif %}>Contacts: Transaction</option>
+            <option value="MYBILL" {% if contact == "MYBILL" %}selected{% endif %}>Contacts: MyBill</option>
+          </select>
+
+          <select name="member" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if member == "all" %}selected{% endif %}>Members: All</option>
+            <option value="SUCCESS" {% if member == "SUCCESS" %}selected{% endif %}>Members: Success</option>
+            <option value="PAID" {% if member == "PAID" %}selected{% endif %}>Members: Paid</option>
+            <option value="CANCELLED" {% if member == "CANCELLED" %}selected{% endif %}>Members: Cancelled</option>
+            <option value="ADJUSTMENT" {% if member == "ADJUSTMENT" %}selected{% endif %}>Members: Adjustment</option>
+          </select>
+
+          <select name="payment_mode" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if payment_mode == "all" %}selected{% endif %}>Payment Modes: All</option>
+            <option value="CASH" {% if payment_mode == "CASH" %}selected{% endif %}>Payment Modes: Cash</option>
+            <option value="BKASH" {% if payment_mode == "BKASH" %}selected{% endif %}>Payment Modes: Bkash</option>
+            <option value="NAGAD" {% if payment_mode == "NAGAD" %}selected{% endif %}>Payment Modes: Nagad</option>
+            <option value="BANK" {% if payment_mode == "BANK" %}selected{% endif %}>Payment Modes: Bank</option>
+            <option value="MANUAL" {% if payment_mode == "MANUAL" %}selected{% endif %}>Payment Modes: Manual</option>
+            <option value="SYSTEM" {% if payment_mode == "SYSTEM" %}selected{% endif %}>Payment Modes: System</option>
+          </select>
+
+          <select name="category" class="h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400 outline-none">
+            <option value="all" {% if category == "all" %}selected{% endif %}>Categories: All</option>
+            <option value="TRANSACTION" {% if category == "TRANSACTION" %}selected{% endif %}>Categories: Transaction</option>
+            <option value="BILL_PAID" {% if category == "BILL_PAID" %}selected{% endif %}>Categories: Bill Paid</option>
+            <option value="BILL_CANCELLED" {% if category == "BILL_CANCELLED" %}selected{% endif %}>Categories: Bill Cancelled</option>
+            <option value="BILL_ADJUSTMENT" {% if category == "BILL_ADJUSTMENT" %}selected{% endif %}>Categories: Bill Adjustment</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+          <div class="flex-1 max-w-xl">
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-gray-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="ledgerSearchInput"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search by remark, bill id or amount..."
+                class="w-full h-12 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 pl-12 pr-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500 focus:border-indigo-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition shadow-sm">
+              Filter
+            </button>
+
+            <button type="button" onclick="resetLedgerFilters()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-5 py-3 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-gray-700 transition shadow-sm">
+              Reset
+            </button>
+
+            <button type="button" onclick="openBulkModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+              Cash In
+            </button>
+
+            <button type="button" onclick="openBillModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700 transition shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+              Cash Out
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.25v13.5M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash In</p>
+              <h3 class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1">{{ total_cash_in|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 12H5.25"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Cash Out</p>
+              <h3 class="text-3xl font-extrabold text-rose-600 dark:text-rose-300 mt-1">{{ total_cash_out|floatformat:2|intcomma }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-500 dark:text-gray-400">Net Change</p>
+              <h3 class="text-3xl font-extrabold {% if net_change < 0 %}text-rose-500{% elif net_change > 0 %}text-emerald-600{% else %}text-slate-900 dark:text-white{% endif %} mt-1">
+                {{ net_change|floatformat:2|intcomma }}
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-sm text-slate-500 dark:text-gray-400">
+          Showing {{ page_obj.start_index }} - {{ page_obj.end_index }} of {{ page_obj.paginator.count }} entries
+        </p>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          {% if page_obj.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+              </svg>
+            </a>
+          {% endif %}
+
+          <span class="px-4 h-10 rounded-lg border border-slate-200 dark:border-gray-700 inline-flex items-center text-sm text-slate-600 dark:text-gray-300">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+          </span>
+
+          {% if page_obj.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="w-10 h-10 rounded-lg border border-slate-200 dark:border-gray-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-gray-700">
+              <svg class="w-5 h-5 text-slate-500 dark:text-gray-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-gray-700">
+        <table class="min-w-[1100px] w-full text-sm">
+          <thead class="bg-slate-100 dark:bg-gray-900 text-slate-600 dark:text-gray-300">
+            <tr>
+              <th class="px-4 py-4 text-left font-semibold w-12">
+                <input type="checkbox" id="selectAllRows" onclick="toggleAllRows(this)" class="rounded border-slate-300 dark:border-gray-600">
+              </th>
+              <th class="px-4 py-4 text-left font-semibold">Date & Time</th>
+              <th class="px-4 py-4 text-left font-semibold">Details</th>
+              <th class="px-4 py-4 text-left font-semibold">Category</th>
+              <th class="px-4 py-4 text-left font-semibold">Mode</th>
+              <th class="px-4 py-4 text-left font-semibold">Ref / Bill</th>
+              <th class="px-4 py-4 text-left font-semibold">Amount</th>
+              <th class="px-4 py-4 text-left font-semibold">Balance After Entry</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+            {% for row in page_obj %}
+              <tr class="hover:bg-slate-50 dark:hover:bg-gray-700/50 transition">
+                <td class="px-4 py-4 align-top">
+                  <input type="checkbox" class="row-checkbox rounded border-slate-300 dark:border-gray-600">
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  <div class="font-semibold text-slate-900 dark:text-white">{{ row.created_at|date:"d M, Y" }}</div>
+                  <div class="text-slate-500 dark:text-gray-400 mt-1">{{ row.created_at|date:"h:i A" }}</div>
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-800 dark:text-gray-100 max-w-[360px]">
+                  <div class="line-clamp-2">{{ row.details }}</div>
+                  <div class="mt-2 text-xs text-slate-400 dark:text-gray-500">
+                    {{ row.source }} • {{ row.status }}
+                  </div>
+                </td>
+
+                <td class="px-4 py-4 align-top">
+                  {% if row.category == "TRANSACTION" %}
+                    <span class="inline-flex rounded-lg bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                      TRANSACTION
+                    </span>
+                  {% elif row.category == "BILL_PAID" %}
+                    <span class="inline-flex rounded-lg bg-rose-50 dark:bg-rose-900/20 px-2.5 py-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
+                      BILL PAID
+                    </span>
+                  {% elif row.category == "BILL_CANCELLED" %}
+                    <span class="inline-flex rounded-lg bg-blue-50 dark:bg-blue-900/20 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+                      BILL CANCELLED
+                    </span>
+                  {% else %}
+                    <span class="inline-flex rounded-lg bg-indigo-50 dark:bg-indigo-900/20 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                      BILL ADJUSTMENT
+                    </span>
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-medium text-slate-700 dark:text-gray-200">
+                  {{ row.payment_mode_label }}
+                </td>
+
+                <td class="px-4 py-4 align-top text-slate-500 dark:text-gray-400">
+                  {% if row.attachment_url %}
+                    <a href="{{ row.attachment_url }}" target="_blank" class="text-indigo-600 dark:text-indigo-300 hover:underline">
+                      {{ row.attachment_text }}
+                    </a>
+                  {% else %}
+                    {{ row.reference }}
+                  {% endif %}
+                </td>
+
+                <td class="px-4 py-4 align-top font-bold {% if row.type == 'CASHIN' %}text-emerald-600 dark:text-emerald-300{% else %}text-rose-500 dark:text-rose-300{% endif %}">
+                  {% if row.type == "CASHIN" %}+{% else %}-{% endif %}{{ row.amount|floatformat:2|intcomma }}
+                </td>
+
+                <td class="px-4 py-4 align-top font-semibold text-slate-700 dark:text-gray-200">
+                  {{ row.balance_after|floatformat:2|intcomma }}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="8" class="px-4 py-12 text-center text-slate-500 dark:text-gray-400">
+                  No ledger entry found.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="bulkModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-5xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Add Bulk Cash In Entries</h3>
+      <button type="button" onclick="closeBulkModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="bulk_create">
+
+      <div id="bulkRows" class="space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row">
+          <input type="hidden" name="row_index[]" value="0">
+
+          <div class="md:col-span-2">
+            <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+
+          <div class="md:col-span-2">
+            <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+              <option value="CASH">Cash</option>
+              <option value="BKASH">Bkash</option>
+              <option value="NAGAD">Nagad</option>
+              <option value="BANK">Bank</option>
+              <option value="MANUAL">Manual</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          </div>
+
+          <div class="md:col-span-3">
+            <input type="file" name="screenshort_0" accept="image/*" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-3 text-sm file:mr-3 file:border-0 file:bg-indigo-50 dark:file:bg-indigo-900/20 file:px-3 file:py-2 file:text-indigo-600 dark:file:text-indigo-300">
+          </div>
+
+          <div class="md:col-span-1">
+            <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-between">
+        <button type="button" onclick="addBulkRow()" class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-gray-700 px-4 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          + Add Row
+        </button>
+
+        <div class="flex gap-3">
+          <button type="button" onclick="closeBulkModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+            Cancel
+          </button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
+            Save Transactions
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="billModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4">
+  <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 dark:border-gray-700 px-5 py-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Create Bill / Cash Out</h3>
+      <button type="button" onclick="closeBillModal()" class="text-slate-500 dark:text-gray-300 hover:text-rose-500 text-2xl leading-none">&times;</button>
+    </div>
+
+    <form method="post" class="p-5 space-y-4">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_bill">
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Amount</label>
+        <input type="number" step="0.01" name="bill_total_amount" required class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Total Slips</label>
+        <input type="number" name="bill_total_slips" value="1" min="1" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Payment Mode</label>
+        <select name="bill_payment_mode" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="SYSTEM">System</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 dark:text-gray-200 mb-2">Status</label>
+        <select name="bill_status" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="PAID">Paid (Cash Out)</option>
+          <option value="PENDING">Pending</option>
+          <option value="CANCELLED">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 dark:bg-gray-900 border border-slate-200 dark:border-gray-700 p-3 text-sm text-slate-600 dark:text-gray-300">
+        Paid bill = cash out. Later cancelled হলে ওই amount cash out summary থেকে reverse হবে, আর user balance এ ফেরত যাবে।
+      </div>
+
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeBillModal()" class="rounded-xl border border-slate-200 dark:border-gray-700 px-5 py-3 text-sm font-semibold text-slate-700 dark:text-gray-200 hover:bg-slate-50 dark:hover:bg-gray-700">
+          Cancel
+        </button>
+        <button type="submit" class="rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-700">
+          Save Bill
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  let bulkRowCounter = 1;
+
+  function exportExcel() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "excel";
+    form.submit();
+  }
+
+  function resetLedgerFilters() {
+    const form = document.getElementById("ledgerFilterForm");
+    const exportInput = document.getElementById("exportInput");
+    exportInput.value = "";
+
+    form.querySelectorAll("input[name='q'], select[name='duration'], select[name='type'], select[name='contact'], select[name='member'], select[name='payment_mode'], select[name='category']").forEach((field) => {
+      if (field.tagName === "SELECT") {
+        field.selectedIndex = 0;
+        field.disabled = true;
+      } else {
+        field.value = "";
+        field.disabled = true;
+      }
+    });
+
+    form.submit();
+  }
+
+  function openBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBulkModal() {
+    const modal = document.getElementById("bulkModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function addBulkRow() {
+    const container = document.getElementById("bulkRows");
+    const idx = bulkRowCounter++;
+
+    const row = document.createElement("div");
+    row.className = "grid grid-cols-1 md:grid-cols-12 gap-3 bulk-row";
+    row.innerHTML = `
+      <input type="hidden" name="row_index[]" value="${idx}">
+
+      <div class="md:col-span-2">
+        <input type="number" step="0.01" name="amount[]" placeholder="Amount" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div class="md:col-span-2">
+        <select name="payment_mode[]" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+          <option value="CASH">Cash</option>
+          <option value="BKASH">Bkash</option>
+          <option value="NAGAD">Nagad</option>
+          <option value="BANK">Bank</option>
+          <option value="MANUAL">Manual</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-4">
+        <input type="text" name="note[]" placeholder="Note" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-800 dark:text-gray-100 px-4 text-sm outline-none focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-500">
+      </div>
+
+      <div class="md:col-span-3">
+        <input type="file" name="screenshort_${idx}" accept="image/*" class="w-full h-11 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-slate-700 dark:text-gray-200 px-3 text-sm file:mr-3 file:border-0 file:bg-indigo-50 dark:file:bg-indigo-900/20 file:px-3 file:py-2 file:text-indigo-600 dark:file:text-indigo-300">
+      </div>
+
+      <div class="md:col-span-1">
+        <button type="button" onclick="removeBulkRow(this)" class="w-full h-11 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30">×</button>
+      </div>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeBulkRow(button) {
+    const rows = document.querySelectorAll(".bulk-row");
+    if (rows.length === 1) {
+      rows[0].querySelectorAll("input[type='number'], input[type='text'], input[type='file']").forEach(input => {
+        input.value = "";
+      });
+      rows[0].querySelectorAll("select").forEach(select => select.selectedIndex = 0);
+      return;
+    }
+    button.closest(".bulk-row").remove();
+  }
+
+  function openBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeBillModal() {
+    const modal = document.getElementById("billModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  function toggleAllRows(source) {
+    document.querySelectorAll(".row-checkbox").forEach((checkbox) => {
+      checkbox.checked = source.checked;
+    });
+  }
+
+  window.addEventListener("click", function(e) {
+    const bulkModal = document.getElementById("bulkModal");
+    const billModal = document.getElementById("billModal");
+
+    if (e.target === bulkModal) {
+      closeBulkModal();
+    }
+    if (e.target === billModal) {
+      closeBillModal();
+    }
+  });
+</script>

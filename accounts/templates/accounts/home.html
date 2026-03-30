@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+{% include "header.html" %}
+
+{% include "panddingslip.html" %}
+
+<!-- Popup for first-time login -->
+{% if show_popup %}
+    <div id="popup" class="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 z-50">
+        <div class="bg-white dark:bg-gray-600 p-6 rounded-lg shadow-lg text-center">
+            <h3 class="text-2xl font-semibold mb-4">{{ popup_title }}</h3>
+            <p>{{ popup_message|safe }}</p>
+            <button id="close-popup" class="mt-4 py-2 px-6 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Close</button>
+        </div>
+    </div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Close the popup when the user clicks on the close button
+    document.getElementById('close-popup').addEventListener('click', function() {
+        document.getElementById('popup').style.display = 'none';
+    });
+</script>
+{% endblock %}
